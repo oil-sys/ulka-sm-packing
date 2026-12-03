@@ -283,7 +283,7 @@
   .stab { font-size: 15px; padding: 4px 14px; color: var(--dim); background: rgba(var(--rgb),.05); border: 1px solid rgba(var(--rgb),.3); cursor: pointer; user-select: none; white-space: nowrap; }
   .stab.on { color: var(--bg); background: var(--acc); border-color: var(--acc); font-weight: 600; }
   #vs-score { overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
-  .pgrid6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 10px; align-items: stretch; flex: 1; min-height: 0; }
+  .pgrid6 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 10px; align-items: stretch; flex: 1; min-height: 0; }
   .pgrid6 .pc { min-height: 0; overflow: hidden; }
   .pgrid6 .ph { padding: 8px 12px; gap: 8px; }
   .pgrid6 .av { width: 34px; height: 34px; font-size: 17px; }
@@ -672,7 +672,6 @@ function outputBlock(p, today, O) {
   return h + `</div>`;
 }
 function statusOf(p, today, O, B) {
-  if (p.name === "Dear") return { cls: "off", icon: "🏖️", t: "ลา/ไม่อยู่", s: "ไม่มีการ์ดบนกระดาน 1–3 ธ.ค." };
   const tdy = (O.reports[p.name] || {})[today]; const b = bkk(nowMs()), mins = b.h * 60 + b.m;
   if (tdy) return { cls: "ok", icon: "✅", t: "รายงานผลแล้ว", s: `วันนี้ ${tdy.finished.length} รายการเสร็จ` };
   if (today !== b.date.toISOString().slice(0, 10)) return { cls: "wait", icon: "⏳", t: "ไม่พบรายงาน", s: "ของวันที่ในกระดาน" };
@@ -680,29 +679,27 @@ function statusOf(p, today, O, B) {
                               : { cls: "wait", icon: "⏳", t: "ยังไม่รายงาน", s: "เลยเวลารายงานเย็นแล้ว" };
 }
 function personCard(p, today, O, B) {
-  const st = statusOf(p, today, O, B), sc = p.score, cls = typeof sc === "number" ? scCls(sc) : "zero", isPack = p.role === "แพ็ค", absent = p.name === "Dear";
+  const st = statusOf(p, today, O, B), sc = p.score, cls = typeof sc === "number" ? scCls(sc) : "zero", isPack = p.role === "แพ็ค";
   const pct = typeof sc === "number" ? Math.min(100, sc / 12 * 100) : 0;
   const newQ = p.new.reduce((a, n) => a + n.qty, 0);
   const newChips = p.new.map(n => `<span class="c nw">${esc(n.model)} ×${n.qty}</span>`).join("");
   const oldChips = p.old.map(o => `<span class="c od ${o.days >= 4 ? "hi" : ""}">${esc(o.model)} ×${o.qty}<i>ค้าง ${o.days} ว.</i></span>`).join("");
   const tasks = p.tasks.map(t => `<div class="task">📌 ${esc(t)}</div>`).join("");
   const duties = p.duties.map(t => `<div class="task">📦 ${esc(t)}</div>`).join("");
-  const plan = absent ? `<div class="task">ไม่มีงานแพลนของ Dear บนกระดาน 1–3 ธ.ค.</div>`
-    : isPack ? `<div class="pl">📦 PACKING WORK · หน้าที่ประจำวัน (ไม่มีคะแนน)</div>${duties}`
+  const plan = isPack ? `<div class="pl">📦 PACKING WORK · หน้าที่ประจำวัน (ไม่มีคะแนน)</div>${duties}`
     : `<div class="pl">📋 แพลนที่ได้รับ (คะแนนแพลน ${typeof sc === "number" ? sc.toFixed(2) : "—"}/12)<br><span class="dim">งานใหม่ ${newQ} เครื่อง · งานค้าง ${p.old_total} เครื่อง</span></div>
        <div class="chips">${newChips}</div>${tasks}${oldChips ? `<div class="pl" style="color:var(--red)">⚠ งานค้าง (ไม่ได้คะแนนเพิ่ม)</div><div class="chips">${oldChips}</div>` : ""}`;
-  return `<section class="panel pc st-${st.cls} s-${cls}${absent ? " absent" : ""}"><span class="corner c1"></span><span class="corner c2"></span>
-    <div class="ph"><span class="av">${isPack ? "📦" : absent ? "🏖️" : "👤"}</span><div class="pnn"><div class="pn">${esc(p.name)}</div><span class="pr">${esc(p.role)}</span></div>
-      <div class="sc" title="คะแนนแพลน = คะแนนของงานที่แบงค์มอบหมายคืนก่อน ไม่ใช่ผลงานจริง"><small>คะแนนแพลน</small><b>${typeof sc === "number" && !absent && !isPack ? sc.toFixed(2) : "—"}</b></div></div>
+  return `<section class="panel pc st-${st.cls} s-${cls}"><span class="corner c1"></span><span class="corner c2"></span>
+    <div class="ph"><span class="av">${isPack ? "📦" : "👤"}</span><div class="pnn"><div class="pn">${esc(p.name)}</div><span class="pr">${esc(p.role)}</span></div>
+      <div class="sc" title="คะแนนแพลน = คะแนนของงานที่แบงค์มอบหมายคืนก่อน ไม่ใช่ผลงานจริง"><small>คะแนนแพลน</small><b>${typeof sc === "number" && !isPack ? sc.toFixed(2) : "—"}</b></div></div>
     <div class="stbar"><span class="sti">${st.icon}</span><div><b>${st.t}</b><small>${st.s}</small></div></div>
     <div class="pbar"><i style="width:${pct}%"></i></div>
-    <div class="pb">${absent ? "" : outputBlock(p, today, O)}${plan}</div></section>`;
+    <div class="pb">${outputBlock(p, today, O)}${plan}</div></section>`;
 }
 function renderScore() {
   const el = $("v-score"); if (!T) { el.innerHTML = '<div class="empty">ไม่มีข้อมูล LINE</div>'; return; }
   const B = T.board, P = T.people, cov = T.coverage, pat = T.pattern, O = T.output;
   const order = ["นักรบ", "อามิน", "A", "Htet", "แมน"]; const people = order.map(n => B.people.find(p => p.name === n)).filter(Boolean);
-  people.push({ name: "Dear", role: "โมดิฟาย", score: null, new: [], old: [], tasks: [], duties: [], old_total: 0 });
   const sub = scoreSub.v;
   const head = `<div class="panel vhead"><span class="corner c1"></span><span class="corner c2"></span>
     <div><div class="vt">🏆 กระดานสถานะทีมโมดิฟาย · ${esc(B.title.replace("สรุปงานประจำวันที่ ", ""))}</div>
@@ -713,16 +710,17 @@ function renderScore() {
     body = `<div class="pgrid6">${people.map(p => personCard(p, B.work_date, O, B)).join("")}</div>
       <div class="warn tiny">ℹ️ OUTPUT: ${esc(O.source)} · ข้อมูลไลน์ถึง ${fdt(O.group_last_post.replace(" ", "T"))} น. (ชีตอ่านถึง ${O.sheet_read_to.slice(11)} น.) · ยังไม่มีสูตรแปลงรุ่น/จำนวนเป็นคะแนนจริง จึงไม่คำนวณคะแนนจาก OUTPUT · ฉบับแรกของกระดาน 00:08 ถูกลบ ใช้ฉบับ 00:11</div>`;
   } else if (sub === "hist") {
+    const shown = P.filter(p => p !== "Dear");
     const days = T.daily.slice().reverse();
     const cell = (d, p) => { const v = d.scores[p]; if (v === null) return `<td class="v c-na" title="อ่านจากภาพไม่ได้ (การ์ดถูกตัดขอบภาพ)">ไม่ชัด</td>`; if (v === "absent") return `<td class="v c-na" title="ไม่มีการ์ดของคนนี้บนกระดานวันนั้น">—</td>`;
       return `<td class="v c-${scCls(v)}">${v.toFixed(2)}${d.clip.includes(p) ? '<sup title="ตัวเลขถูกตัดขอบภาพบางส่วน">*</sup>' : ""}</td>`; };
     body = `<section class="panel hist"><span class="corner c1"></span><span class="corner c2"></span>
     <div class="vhead" style="padding:8px 18px 2px"><div><div class="vt" style="font-size:20px">📅 คะแนนแพลนบนกระดานรายวัน ${fdate(T.daily[0].date)} – ${fdate(T.daily[T.daily.length - 1].date)}</div>
       <div class="vs">แถว = วันที่บนหัวภาพ (โพสต์คืนก่อนหน้า) · เขียว ≥12 · เหลือง 0–12 · เทา 0 · «ไม่ชัด» = อ่านจากภาพไม่ได้ · «—» = ไม่มีการ์ด · <b style="color:var(--amber);font-weight:500">เป็นคะแนนแพลน ไม่ใช่ผลงานที่ทำเสร็จ</b></div></div></div>
-    <div class="tblw"><table class="h compact"><thead><tr><th>วันที่</th>${P.map(p => `<th>${esc(p)}</th>`).join("")}</tr></thead><tbody>
-    ${days.map(d => `<tr><td>${fdate(d.date)} <span class="c-na" style="font-size:11px">โพสต์ ${d.posted.slice(5, 10).replace("-", "/")} ${d.posted.slice(11)}</span></td>${P.map(p => cell(d, p)).join("")}</tr>`).join("")}
-    <tr class="sum"><td>Σ ผลรวมคะแนนแพลนรายวัน (เฉพาะวันที่อ่านได้)</td>${P.map(p => `<td class="v">${T.sums[p].sum.toFixed(2)}</td>`).join("")}</tr>
-    <tr class="sub"><td>จำนวนวันที่อ่านได้</td>${P.map(p => `<td>${T.sums[p].n_read} / ${T.daily.length}</td>`).join("")}</tr>
+    <div class="tblw"><table class="h compact"><thead><tr><th>วันที่</th>${shown.map(p => `<th>${esc(p)}</th>`).join("")}</tr></thead><tbody>
+    ${days.map(d => `<tr><td>${fdate(d.date)} <span class="c-na" style="font-size:11px">โพสต์ ${d.posted.slice(5, 10).replace("-", "/")} ${d.posted.slice(11)}</span></td>${shown.map(p => cell(d, p)).join("")}</tr>`).join("")}
+    <tr class="sum"><td>Σ ผลรวมคะแนนแพลนรายวัน (เฉพาะวันที่อ่านได้)</td>${shown.map(p => `<td class="v">${T.sums[p].sum.toFixed(2)}</td>`).join("")}</tr>
+    <tr class="sub"><td>จำนวนวันที่อ่านได้</td>${shown.map(p => `<td>${T.sums[p].n_read} / ${T.daily.length}</td>`).join("")}</tr>
     </tbody></table></div>
     <div class="covbox"><b>วิธีอ่านผลรวม:</b> Σ คือการบวกคะแนนแพลนรายวันเท่าที่อ่านได้ <b>ไม่ใช่ «คะแนนรายเดือนของแบงค์»</b> และไม่ใช่ผลงานที่ทำเสร็จ · แมน (แพ็ค) 0.00 = ไม่ได้ให้คะแนนโมดิฟาย · * ตัวเลขถูกตัดขอบภาพบางส่วน · <b>ช่วงข้อมูล:</b> ${fdt(cov.chat_from.replace(" ", "T"))} – ${fdt(cov.chat_to.replace(" ", "T"))} · <b>ขาด ${esc(cov.gap)}</b></div></section>`;
   } else {
