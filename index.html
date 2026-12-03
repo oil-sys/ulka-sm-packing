@@ -93,6 +93,12 @@
   .r1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
   .tag { font-size: 14px; font-weight: 600; padding: 2px 10px; border: 1px solid currentColor; white-space: nowrap; }
   .tag.shopee { color: var(--shopee); background: rgba(255,122,26,.10); } .tag.out { color: var(--violet); background: rgba(180,140,255,.10); }
+  .tag.express { color: #ff5d73; background: rgba(255,93,115,.16); border-color: #ff5d73; font-weight: 700; }
+  .tag.tmr { color: #ffd166; background: rgba(255,209,102,.14); border-color: #ffd166; font-weight: 700; }
+  .tag.basis { color: var(--amber); background: rgba(255,190,80,.10); }
+  .tag.lineok { color: #7ddea0; background: rgba(80,200,140,.10); }
+  .tag.linegap { color: var(--dim); }
+  .tag.docpk { color: #9ecbff; background: rgba(120,180,255,.12); }
   .tag.br { color: var(--acc); background: rgba(var(--rgb),.08); } .tag.mt { color: var(--dim); border-color: rgba(127,179,194,.5); font-weight: 400; }
   .oid { font-family: var(--mono); font-weight: 700; font-size: 20px; letter-spacing: .02em; color: #fff; }
   .trk { font-family: var(--mono); font-size: 16px; color: var(--acc); letter-spacing: .02em; }
@@ -376,11 +382,11 @@
 
   <main class="boards">
     <section class="panel board b1"><span class="corner c1"></span><span class="corner c2"></span>
-      <div class="bh"><div><div class="ttl">🔥 ต้องแพ็คตอนนี้</div><div class="sub">ยังไม่มีเลขพัสดุ / ยังไม่ได้เตรียมจัดส่ง · เก่าสุดขึ้นก่อน</div></div><div class="cnt" id="c1">0</div></div>
+      <div class="bh"><div><div class="ttl">🔥 ต้องแพ็คตอนนี้</div><div class="sub">ยังไม่มีเลขพัสดุ · รวม Shopee ที่ต้องส่งพรุ่งนี้ (ป้ายเหลือง)</div></div><div class="cnt" id="c1">0</div></div>
       <div class="list" id="l1"></div>
     </section>
     <section class="panel board b2"><span class="corner c1"></span><span class="corner c2"></span>
-      <div class="bh"><div><div class="ttl">📦 แพ็คแล้ว · สถานะยังไม่เปลี่ยน</div><div class="sub">ออกเลขพัสดุแล้ว แต่ยังเป็น «ที่ต้องจัดส่ง» · รอขนส่งมารับ/สแกน</div></div><div class="cnt" id="c2">0</div></div>
+      <div class="bh"><div><div class="ttl">📦 มีเลขพัสดุ · สถานะยังไม่เปลี่ยน</div><div class="sub">Shopee: ออกเลขแล้ว แต่ยัง «ที่ต้องจัดส่ง» · ออเดอร์นอก: มีเลขในชีต ไม่ใช่ทีมแพ็คยืนยัน · กลุ่มแพ็คในไลน์ไม่พบเลขออเดอร์นอก</div></div><div class="cnt" id="c2">0</div></div>
       <div class="list" id="l2"></div>
     </section>
     <section class="panel board b3"><span class="corner c1"></span><span class="corner c2"></span>
@@ -498,15 +504,35 @@ const fmtShort = s => { if (!s) return ""; const [d, t] = s.split(" "); const [,
 function norm() {
   const all = [];
   (D.shopee || []).forEach(o => all.push({ ch: "shopee", id: o.id, group: o.group, created: o.created, tracking: o.tracking, branch: "", method: o.courier || "Shopee",
-    items: o.items.map(i => ({ sku: i.sku, name: i.name, qty: i.qty })), due: o.due, shipped: o.shipped, status: o.status }));
+    items: o.items.map(i => ({ sku: i.sku, name: i.name, qty: i.qty })), due: o.due, shipped: o.shipped, status: o.status, express: !!o.express }));
   (D.outside || []).forEach(o => all.push({ ch: "out", id: o.id, group: o.group, created: o.created, tracking: o.tracking, branch: o.branch, method: o.method, plat: o.platform,
-    items: o.items.map(i => ({ sku: i.sku, name: i.name, qty: i.qty })), pay: o.pay_status, status: "ออเดอร์นอก" }));
+    items: o.items.map(i => ({ sku: i.sku, name: i.name, qty: i.qty })), pay: o.pay_status, status: "ออเดอร์นอก",
+    line_outside: o.line_outside || "", line_pack: !!o.line_pack, doc: o.doc || "", doc_for_pack: !!o.doc_for_pack }));
   return all;
 }
 const chShort = o => o.ch === "shopee" ? `<span class="tag shopee">Shopee</span>` : `<span class="tag out">นอก${o.branch ? "·" + esc(o.branch) : ""}</span>`;
 const oidHtml = id => /^\d{6}[A-Z0-9]{8}$/.test(id) ? `<i>${id.slice(0, 6)}</i>${id.slice(6)}` : esc(id);
 const ageShort = ms => { const m = Math.max(0, Math.floor(ms / 60000)); const d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60;
   return d > 0 ? `${d}วัน ${h}ชม.` : h > 0 ? `${h}ชม. ${mi}น.` : `${mi}น.`; };
+function bkkYmd(ms) {
+  const x = new Date(ms + 7 * 3600e3);
+  const p = n => String(n).padStart(2, "0");
+  return `${x.getUTCFullYear()}-${p(x.getUTCMonth() + 1)}-${p(x.getUTCDate())}`;
+}
+function addYmd(ymd, n) {
+  const [y, m, d] = ymd.split("-").map(Number);
+  const x = new Date(Date.UTC(y, m - 1, d + n));
+  const p = v => String(v).padStart(2, "0");
+  return `${x.getUTCFullYear()}-${p(x.getUTCMonth() + 1)}-${p(x.getUTCDate())}`;
+}
+function dueKind(o, now) {
+  if (!o.due) return "";
+  const due = o.due.slice(0, 10);
+  const today = bkkYmd(now);
+  if (due === addYmd(today, 1)) return "tomorrow";
+  if (due === today) return "today";
+  return "";
+}
 function rowHtml(o, now) {
   const ct = tsOf(o.created), age = now - ct;
   const dueTs = o.due ? tsOf(o.due.slice(0, 16)) : NaN;
@@ -516,9 +542,16 @@ function rowHtml(o, now) {
   const cls = !waitingGroup ? "g" : (hrs >= 24 || overdue) ? "r" : hrs >= 6 ? "y" : "g";
   const trk = o.tracking ? `<span class="trk">${esc(o.tracking)}</span>` : `<span class="trk none">ไม่มีเลขพัสดุ</span>`;
   const its = o.items.map(i => `<span class="it"><span class="sku">${esc(i.sku || (i.name || "").slice(0, 22))}</span><span class="q">×${i.qty}</span></span>`).join("");
-  const tip = `สั่ง ${fmtShort(o.created)}` + (o.due ? ` · ส่งภายใน ${fmtShort(o.due)}` : "") + (overdue ? " · เลยกำหนด" : "") + (o.shipped ? ` · ขนส่งรับ ${fmtShort(o.shipped)}` : "") + (o.method ? ` · ${o.method}` : "");
+  const badges = [];
+  if (o.express) badges.push(`<span class="tag express">ส่งด่วน</span>`);
+  if (o.ch === "shopee" && dueKind(o, now) === "tomorrow" && waitingGroup) badges.push(`<span class="tag tmr">ส่งพรุ่งนี้</span>`);
+  if (o.ch === "out" && o.group === "packed_wait") badges.push(`<span class="tag basis">มีเลขในชีต</span>`);
+  if (o.ch === "out" && o.line_outside) badges.push(`<span class="tag lineok">ไลน์นอก·${esc(o.line_outside)}</span>`);
+  if (o.ch === "out" && o.line_pack) badges.push(`<span class="tag lineok">กลุ่มแพ็คมี</span>`);
+  if (o.ch === "out" && o.doc_for_pack) badges.push(`<span class="tag docpk">${esc(o.doc || "เอกสาร")}·ให้ทีมแพ็ค</span>`);
+  const tip = `สั่ง ${fmtShort(o.created)}` + (o.due ? ` · ส่งภายใน ${fmtShort(o.due)}` : "") + (overdue ? " · เลยกำหนด" : "") + (o.shipped ? ` · ขนส่งรับ ${fmtShort(o.shipped)}` : "") + (o.method ? ` · ${o.method}` : "") + (o.express ? " · ส่งด่วน" : "");
   return `<div class="tk${overdue || (waitingGroup && hrs >= 24) ? " late" : ""}" title="${esc(tip)}">
-    <div class="t1">${chShort(o)}<span class="oid">${oidHtml(o.id)}</span><span class="age ${cls}"><b>${ageShort(age)}</b></span></div>
+    <div class="t1">${chShort(o)}${badges.join("")}<span class="oid">${oidHtml(o.id)}</span><span class="age ${cls}"><b>${ageShort(age)}</b></span></div>
     <div class="t2">${trk}<span class="its">${its}</span></div>
   </div>`;
 }
@@ -570,8 +603,9 @@ function render() {
   let all = norm().filter(o => (fCh === "all" || o.ch === fCh) && (!fBr || o.ch === "shopee" ? (!fBr || false) : o.branch === fBr));
   if (fBr) all = all.filter(o => o.ch === "out" && o.branch === fBr);
   const by = g => all.filter(o => o.group === g);
-  const L1 = by("to_pack").sort((a, b) => tsOf(a.created) - tsOf(b.created));
-  const L2 = by("packed_wait").sort((a, b) => tsOf(a.created) - tsOf(b.created));
+  const rank = o => (o.express ? 0 : 2) + (dueKind(o, now) === "tomorrow" ? 0 : 1);
+  const L1 = by("to_pack").sort((a, b) => rank(a) - rank(b) || tsOf(a.created) - tsOf(b.created));
+  const L2 = by("packed_wait").sort((a, b) => (a.express === b.express ? 0 : a.express ? -1 : 1) || tsOf(a.created) - tsOf(b.created));
   const L3 = by("shipped").sort((a, b) => tsOf(b.created) - tsOf(a.created));
   const nShopee = k => all.filter(o => o.ch === "shopee" && o.group === k).length, nOut = k => all.filter(o => o.ch === "out" && o.group === k).length;
   const oldest = [...L1, ...L2].reduce((m, o) => Math.max(m, now - tsOf(o.created)), 0);

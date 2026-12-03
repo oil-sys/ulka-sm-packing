@@ -1,19 +1,19 @@
 window.SM_DATA = {
- "generated_at": "2026-12-03T12:54:13+07:00",
- "shopee_source": "Order.all.order_creation_date.20261201_20261203__20261203-120129.xlsx",
- "shopee_export_parsed_at": "2026-12-03T12:01+07:00",
+ "generated_at": "2026-12-03T18:36:08+07:00",
+ "shopee_source": "Order.all.order_creation_date.20261201_20261203__20261203-130644.xlsx",
+ "shopee_export_parsed_at": "2026-12-03T13:06+07:00",
  "outside_source": "Google Sheet ออเดอร์นอก (read-only, A:E,I:J,O:Q) + ULKA Space /biz feed cross-check",
  "outside_window_days": 3,
  "counts": {
   "shopee": {
-   "to_pack": 1,
-   "packed_wait": 10,
-   "shipped": 21,
-   "done": 12
+   "to_pack": 2,
+   "packed_wait": 11,
+   "shipped": 20,
+   "done": 13
   },
   "outside": {
-   "to_pack": 7,
-   "packed_wait": 10,
+   "to_pack": 8,
+   "packed_wait": 12,
    "shipped": 0,
    "done": 0
   }
@@ -38,6 +38,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -59,6 +60,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "done"
   },
   {
@@ -80,6 +82,7 @@ window.SM_DATA = {
      "qty": 2
     }
    ],
+   "express": false,
    "group": "done"
   },
   {
@@ -113,6 +116,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "done"
   },
   {
@@ -146,6 +150,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -173,6 +178,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "done"
   },
   {
@@ -200,6 +206,7 @@ window.SM_DATA = {
      "qty": 2
     }
    ],
+   "express": false,
    "group": "done"
   },
   {
@@ -221,6 +228,7 @@ window.SM_DATA = {
      "qty": 3
     }
    ],
+   "express": false,
    "group": "done"
   },
   {
@@ -242,6 +250,7 @@ window.SM_DATA = {
      "qty": 3
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -269,6 +278,7 @@ window.SM_DATA = {
      "qty": 5
     }
    ],
+   "express": false,
    "group": "done"
   },
   {
@@ -302,6 +312,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "done"
   },
   {
@@ -329,6 +340,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "done"
   },
   {
@@ -368,6 +380,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -395,6 +408,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -416,13 +430,14 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "done"
   },
   {
    "id": "261201Q9HK6ADS",
    "channel": "Shopee",
    "branch": "",
-   "status": "การจัดส่ง",
+   "status": "จัดส่งสำเร็จแล้ว",
    "created": "2026-12-01 12:02",
    "paid": "2026-12-01 12:02",
    "tracking": "TH266637991044L",
@@ -437,7 +452,8 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
-   "group": "shipped"
+   "express": false,
+   "group": "done"
   },
   {
    "id": "261201QEEM4RSY",
@@ -458,6 +474,7 @@ window.SM_DATA = {
      "qty": 2
     }
    ],
+   "express": false,
    "group": "done"
   },
   {
@@ -491,6 +508,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -512,6 +530,7 @@ window.SM_DATA = {
      "qty": 2
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -545,6 +564,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -566,6 +586,7 @@ window.SM_DATA = {
      "qty": 3
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -587,6 +608,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -614,6 +636,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -647,6 +670,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -668,6 +692,7 @@ window.SM_DATA = {
      "qty": 2
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -689,6 +714,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -710,6 +736,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "done"
   },
   {
@@ -731,6 +758,7 @@ window.SM_DATA = {
      "qty": 5
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -752,6 +780,7 @@ window.SM_DATA = {
      "qty": 2
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -779,6 +808,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -800,6 +830,7 @@ window.SM_DATA = {
      "qty": 2
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -833,6 +864,7 @@ window.SM_DATA = {
      "qty": 2
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -854,6 +886,7 @@ window.SM_DATA = {
      "qty": 5
     }
    ],
+   "express": false,
    "group": "shipped"
   },
   {
@@ -875,6 +908,7 @@ window.SM_DATA = {
      "qty": 5
     }
    ],
+   "express": false,
    "group": "packed_wait"
   },
   {
@@ -896,6 +930,7 @@ window.SM_DATA = {
      "qty": 3
     }
    ],
+   "express": false,
    "group": "packed_wait"
   },
   {
@@ -923,6 +958,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "packed_wait"
   },
   {
@@ -944,6 +980,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "packed_wait"
   },
   {
@@ -977,6 +1014,7 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "packed_wait"
   },
   {
@@ -998,6 +1036,7 @@ window.SM_DATA = {
      "qty": 2
     }
    ],
+   "express": false,
    "group": "packed_wait"
   },
   {
@@ -1019,6 +1058,7 @@ window.SM_DATA = {
      "qty": 4
     }
    ],
+   "express": false,
    "group": "packed_wait"
   },
   {
@@ -1046,6 +1086,7 @@ window.SM_DATA = {
      "qty": 2
     }
    ],
+   "express": false,
    "group": "packed_wait"
   },
   {
@@ -1067,6 +1108,7 @@ window.SM_DATA = {
      "qty": 2
     }
    ],
+   "express": false,
    "group": "packed_wait"
   },
   {
@@ -1076,7 +1118,7 @@ window.SM_DATA = {
    "status": "ที่ต้องจัดส่ง",
    "created": "2026-12-03 09:16",
    "paid": "2026-12-03 09:16",
-   "tracking": "",
+   "tracking": "3373643615717376642",
    "due": "2026-12-03 23:59",
    "shipped": "",
    "courier": "Food",
@@ -1094,7 +1136,8 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
-   "group": "to_pack"
+   "express": true,
+   "group": "packed_wait"
   },
   {
    "id": "261203V2EP72GF",
@@ -1127,7 +1170,64 @@ window.SM_DATA = {
      "qty": 1
     }
    ],
+   "express": false,
    "group": "packed_wait"
+  },
+  {
+   "id": "261203VAP7JU77",
+   "channel": "Shopee",
+   "branch": "",
+   "status": "ที่ต้องจัดส่ง",
+   "created": "2026-12-03 12:05",
+   "paid": "2026-12-03 12:06",
+   "tracking": "",
+   "due": "2026-12-04 23:59",
+   "shipped": "",
+   "courier": "SPX",
+   "items": [
+    {
+     "sku": "ULKA-87",
+     "name": "ผงล้างตะกรัน ULKA 87 Food grade ทำความสะอาด เครื่องชงกาแฟอัต",
+     "opt": "ULKA-87",
+     "qty": 1
+    }
+   ],
+   "express": false,
+   "group": "to_pack"
+  },
+  {
+   "id": "261203VBFJ6F7S",
+   "channel": "Shopee",
+   "branch": "",
+   "status": "ที่ต้องจัดส่ง",
+   "created": "2026-12-03 12:20",
+   "paid": "2026-12-03 12:20",
+   "tracking": "",
+   "due": "2026-12-04 23:59",
+   "shipped": "",
+   "courier": "SPX",
+   "items": [
+    {
+     "sku": "20AF",
+     "name": "(ไม่มีส่งด่วน) เครื่องทำน้ำแข็ง ทรง Fullcube เครื่องทำน้ำแข็",
+     "opt": "20AF",
+     "qty": 1
+    },
+    {
+     "sku": "ULKA-77",
+     "name": "น้ำยาล้างตะกรัน ฟู๊ดเกรด ULKA 77 ผงล้างตะกรัน น้ำยาล้างคราบ ",
+     "opt": "ULKA-77",
+     "qty": 1
+    },
+    {
+     "sku": "ULKA-78",
+     "name": "น้ำยาล้างคราบ ฟู๊ดเกรด ULKA 78 ผงล้างคราบดำ คราบตะไคร่ คราบม",
+     "opt": "ULKA-78",
+     "qty": 1
+    }
+   ],
+   "express": false,
+   "group": "to_pack"
   }
  ],
  "outside": [
@@ -1148,7 +1248,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ไม่ระบุ",
-   "group": "to_pack"
+   "group": "to_pack",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ออกใบกำกับ",
+   "doc_for_pack": false,
+   "packed_basis": ""
   },
   {
    "id": "#875",
@@ -1177,7 +1282,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "มัดจำ/ค้างชำระ",
-   "group": "to_pack"
+   "group": "to_pack",
+   "line_outside": "ดอนเมือง",
+   "line_pack": false,
+   "doc": "ออกใบกำกับ",
+   "doc_for_pack": false,
+   "packed_basis": ""
   },
   {
    "id": "#876",
@@ -1206,7 +1316,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ไม่ระบุ",
-   "group": "packed_wait"
+   "group": "packed_wait",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "",
+   "doc_for_pack": false,
+   "packed_basis": "sheet_tracking"
   },
   {
    "id": "#877",
@@ -1235,7 +1350,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ไม่ระบุ",
-   "group": "to_pack"
+   "group": "to_pack",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ออกใบกำกับ",
+   "doc_for_pack": false,
+   "packed_basis": ""
   },
   {
    "id": "#878",
@@ -1259,7 +1379,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ไม่ระบุ",
-   "group": "to_pack"
+   "group": "to_pack",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ออกใบกำกับ",
+   "doc_for_pack": false,
+   "packed_basis": ""
   },
   {
    "id": "#879",
@@ -1278,7 +1403,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ไม่ระบุ",
-   "group": "to_pack"
+   "group": "to_pack",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ออกใบกำกับ",
+   "doc_for_pack": false,
+   "packed_basis": ""
   },
   {
    "id": "#880",
@@ -1307,7 +1437,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ไม่ระบุ",
-   "group": "packed_wait"
+   "group": "packed_wait",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ออกใบกำกับ",
+   "doc_for_pack": false,
+   "packed_basis": "sheet_tracking"
   },
   {
    "id": "#881",
@@ -1326,7 +1461,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ไม่ระบุ",
-   "group": "packed_wait"
+   "group": "packed_wait",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ออกใบกำกับ",
+   "doc_for_pack": true,
+   "packed_basis": "sheet_tracking"
   },
   {
    "id": "#882",
@@ -1345,7 +1485,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ชำระครบแล้ว",
-   "group": "packed_wait"
+   "group": "packed_wait",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "",
+   "doc_for_pack": false,
+   "packed_basis": "sheet_tracking"
   },
   {
    "id": "#883",
@@ -1364,7 +1509,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ชำระครบแล้ว",
-   "group": "packed_wait"
+   "group": "packed_wait",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ออกใบเสร็จ",
+   "doc_for_pack": false,
+   "packed_basis": "sheet_tracking"
   },
   {
    "id": "#884",
@@ -1383,7 +1533,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ไม่ระบุ",
-   "group": "packed_wait"
+   "group": "packed_wait",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ออกใบกำกับ",
+   "doc_for_pack": true,
+   "packed_basis": "sheet_tracking"
   },
   {
    "id": "#885",
@@ -1402,7 +1557,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ไม่ระบุ",
-   "group": "packed_wait"
+   "group": "packed_wait",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ออกใบกำกับ",
+   "doc_for_pack": false,
+   "packed_basis": "sheet_tracking"
   },
   {
    "id": "#886",
@@ -1421,7 +1581,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ไม่ระบุ",
-   "group": "packed_wait"
+   "group": "packed_wait",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ออกใบกำกับ",
+   "doc_for_pack": true,
+   "packed_basis": "sheet_tracking"
   },
   {
    "id": "#887",
@@ -1440,7 +1605,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ชำระครบแล้ว",
-   "group": "to_pack"
+   "group": "to_pack",
+   "line_outside": "ดอนเมือง",
+   "line_pack": false,
+   "doc": "ออกใบเสร็จ",
+   "doc_for_pack": false,
+   "packed_basis": ""
   },
   {
    "id": "#888",
@@ -1464,7 +1634,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "มัดจำ/ค้างชำระ",
-   "group": "to_pack"
+   "group": "to_pack",
+   "line_outside": "ตรัง",
+   "line_pack": false,
+   "doc": "ออกใบกำกับ",
+   "doc_for_pack": true,
+   "packed_basis": ""
   },
   {
    "id": "#889",
@@ -1483,7 +1658,12 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ไม่ระบุ",
-   "group": "packed_wait"
+   "group": "packed_wait",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ขอใบเสร็จ",
+   "doc_for_pack": true,
+   "packed_basis": "sheet_tracking"
   },
   {
    "id": "#890",
@@ -1507,7 +1687,94 @@ window.SM_DATA = {
     }
    ],
    "pay_status": "ชำระครบแล้ว",
-   "group": "packed_wait"
+   "group": "packed_wait",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ออกใบกำกับ",
+   "doc_for_pack": true,
+   "packed_basis": "sheet_tracking"
+  },
+  {
+   "id": "#892",
+   "channel": "ออเดอร์นอก",
+   "branch": "หลัก",
+   "branch_full": "สนญ.สมุทรปราการ",
+   "platform": "Line",
+   "created": "2026-12-03 15:07",
+   "tracking": "JN927935664TH",
+   "method": "ไปรษณีย์ไทย",
+   "items": [
+    {
+     "sku": "",
+     "name": "กาแฟ 250 g",
+     "qty": 30
+    }
+   ],
+   "pay_status": "ไม่ระบุ",
+   "group": "packed_wait",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ออกใบกำกับ",
+   "doc_for_pack": false,
+   "packed_basis": "sheet_tracking"
+  },
+  {
+   "id": "#893",
+   "channel": "ออเดอร์นอก",
+   "branch": "หลัก",
+   "branch_full": "สนญ.สมุทรปราการ",
+   "platform": "Line",
+   "created": "2026-12-03 15:58",
+   "tracking": "JN927950882TH",
+   "method": "ไปรษณีย์ไทย",
+   "items": [
+    {
+     "sku": "FE-301",
+     "name": "ไส้กรอง FE-301 ทั้งชุด",
+     "qty": 1
+    },
+    {
+     "sku": "FE-301",
+     "name": "ไส้กรอง FE-301 ตัวกรอง HEPA Filter",
+     "qty": 2
+    }
+   ],
+   "pay_status": "ไม่ระบุ",
+   "group": "packed_wait",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ออกใบกำกับ",
+   "doc_for_pack": true,
+   "packed_basis": "sheet_tracking"
+  },
+  {
+   "id": "#894",
+   "channel": "ออเดอร์นอก",
+   "branch": "หลัก",
+   "branch_full": "สนญ.สมุทรปราการ",
+   "platform": "FB เพจหลัก",
+   "created": "2026-12-03 17:32",
+   "tracking": "",
+   "method": "ไปรษณีย์ไทย",
+   "items": [
+    {
+     "sku": "45F",
+     "name": "เครื่องทำน้ำแข็ง 45F",
+     "qty": 1
+    },
+    {
+     "sku": "G600",
+     "name": "เครื่องกรองน้ำ RO G600",
+     "qty": 1
+    }
+   ],
+   "pay_status": "ไม่ระบุ",
+   "group": "to_pack",
+   "line_outside": "สมุทรปราการ",
+   "line_pack": false,
+   "doc": "ขอใบเสร็จ",
+   "doc_for_pack": true,
+   "packed_basis": ""
   }
  ]
 };
