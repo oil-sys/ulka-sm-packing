@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ULKA SM · Packing Board</title>
+<!-- Static page. Data comes from data/data.js (window.SM_DATA), rebuilt by build_data.py.
+     Clock + work schedule are the same as the Local AI "ULKA CLOCK" HUD (Asia/Bangkok).
+     URL options: ?t=HH:MM[:SS]&d=YYYY-MM-DD&freeze=1 (fake time for previews), ?noscroll=1 (stop auto-scroll), ?ch=shopee|outside -->
+<style>
+  @font-face { font-family: "Kanit"; src: url("assets/fonts/Kanit-Light.ttf"); font-weight: 300; }
+  @font-face { font-family: "Kanit"; src: url("assets/fonts/Kanit-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Kanit"; src: url("assets/fonts/Kanit-Medium.ttf"); font-weight: 500; }
+  @font-face { font-family: "Kanit"; src: url("assets/fonts/Kanit-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Kanit"; src: url("assets/fonts/Kanit-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Orbitron"; src: url("assets/fonts/Orbitron.ttf"); font-weight: 400 900; }
+  @font-face { font-family: "JBMono"; src: url("assets/fonts/JetBrainsMono.ttf"); font-weight: 100 800; }
+  :root {
+    --rgb: 0,243,255; --bg: #01050b; --text: #e8fbff; --dim: #7fb3c2; --amber: #ffcc66; --ok: #3dffa8;
+    --red: #ff5d73; --orange: #ff9f5a; --violet: #b48cff; --shopee: #ff7a1a;
+    --panel: rgba(2,16,28,.72);
+    --thai: "Kanit","Leelawadee UI","Segoe UI",sans-serif; --digit: "Orbitron","Bahnschrift",sans-serif; --mono: "JBMono","Cascadia Mono",Consolas,monospace;
+    --acc: rgb(var(--rgb)); --line: rgba(var(--rgb),.38); --glow: 0 0 18px rgba(var(--rgb),.30);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--thai); }
+  body { min-height: 100vh; background:
+     radial-gradient(ellipse at 50% 0%, rgba(0,243,255,.08), transparent 60%), var(--bg); }
+  .vignette { position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(0,0,0,.5) 100%),
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.08) 3px); }
+  .frame { position: fixed; inset: 8px; pointer-events: none; z-index: 8; border: 1px solid rgba(var(--rgb),.18); }
+  .frame:before, .frame:after, .frame i:before, .frame i:after { content: ""; position: absolute; width: 26px; height: 26px; border: 2px solid var(--acc); filter: drop-shadow(0 0 6px var(--acc)); }
+  .frame:before { top:-1px; left:-1px; border-right:0; border-bottom:0; } .frame:after { top:-1px; right:-1px; border-left:0; border-bottom:0; }
+  .frame i:before { bottom:-1px; left:-1px; border-right:0; border-top:0; } .frame i:after { bottom:-1px; right:-1px; border-left:0; border-top:0; }
+
+  .app { position: relative; z-index: 2; min-height: 100vh; padding: 18px 22px 12px; display: flex; flex-direction: column; gap: 14px; }
+  .panel { position: relative; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--glow), inset 0 0 50px rgba(var(--rgb),.04); }
+  .panel .corner { position: absolute; width: 12px; height: 12px; border: 2px solid var(--acc); }
+  .c1 { top:-2px; left:-2px; border-right:0 !important; border-bottom:0 !important; } .c2 { bottom:-2px; right:-2px; border-left:0 !important; border-top:0 !important; }
+  .ptitle { font-family: var(--digit); font-size: 13px; letter-spacing: .26em; color: var(--acc); }
+
+  /* header = same as Local AI clock */
+  header { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 12px; align-items: center; padding: 12px 26px; min-height: 100px; }
+  .brand { display: flex; align-items: center; gap: 18px; min-width: 0; }
+  .brand img { height: 44px; filter: drop-shadow(0 0 10px rgba(var(--rgb),.6)); }
+  .brand .t1 { font-family: var(--digit); font-weight: 700; font-size: 28px; letter-spacing: .12em; color: #fff; text-shadow: 0 0 16px rgba(var(--rgb),.8); line-height: 1; white-space: nowrap; }
+  .brand .t2 { font-family: var(--digit); font-size: 12px; letter-spacing: .38em; color: var(--acc); margin-top: 7px; white-space: nowrap; }
+  .clockwrap { text-align: center; }
+  .clock { font-family: var(--digit); font-weight: 600; font-size: 56px; letter-spacing: .1em; color: #fff; text-shadow: 0 0 18px rgba(var(--rgb),.75); line-height: 1; }
+  .clock .sec { font-size: 32px; color: var(--acc); }
+  .cdate { font-size: 18px; color: var(--dim); margin-top: 4px; letter-spacing: .04em; }
+  .status { justify-self: end; display: flex; align-items: center; gap: 14px; padding: 12px 22px; border: 1px solid var(--line); background: rgba(var(--rgb),.07); max-width: 100%; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 14px var(--acc); animation: blink 1.4s ease-in-out infinite; flex: 0 0 auto; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+  .status .s1 { font-family: var(--thai); font-weight: 600; font-size: 21px; color: var(--acc); text-shadow: 0 0 10px rgba(var(--rgb),.7); line-height: 1.15; }
+  .status .s2 { font-family: var(--digit); font-size: 15px; color: var(--text); opacity: .9; letter-spacing: .08em; margin-top: 3px; }
+
+  /* KPI strip */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .kpi { padding: 14px 22px 14px; display: flex; align-items: center; gap: 18px; min-width: 0; }
+  .kpi .n { font-family: var(--digit); font-weight: 800; font-size: 64px; line-height: 1; text-shadow: 0 0 20px currentColor; }
+  .kpi .l { font-size: 21px; font-weight: 600; line-height: 1.2; }
+  .kpi .s { font-size: 15px; color: var(--dim); margin-top: 2px; }
+  .kpi.small .n { font-size: 42px; }
+  .kpi.red { color: var(--red); border-color: rgba(255,93,115,.55); box-shadow: 0 0 18px rgba(255,93,115,.18), inset 0 0 40px rgba(255,93,115,.05); }
+  .kpi.amber { color: var(--amber); border-color: rgba(255,204,102,.5); }
+  .kpi.ok { color: var(--ok); border-color: rgba(61,255,168,.45); }
+  .kpi.cyan { color: var(--acc); }
+  .kpi .l, .kpi .s { color: var(--text); } .kpi .s { color: var(--dim); }
+
+  /* toolbar */
+  .bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .chip { font-family: var(--thai); font-size: 17px; padding: 7px 18px; color: var(--dim); background: rgba(var(--rgb),.05); border: 1px solid rgba(var(--rgb),.3); cursor: pointer; user-select: none; }
+  .chip.on { color: var(--bg); background: var(--acc); border-color: var(--acc); font-weight: 600; box-shadow: 0 0 12px rgba(var(--rgb),.5); }
+  .bar .meta { margin-left: auto; font-size: 14px; color: var(--dim); text-align: right; line-height: 1.35; }
+  .bar .meta b { color: var(--text); font-weight: 500; }
+
+  /* boards */
+  .boards { display: grid; grid-template-columns: 1.15fr 1fr .8fr; gap: 14px; min-height: 0; flex: 1; }
+  .board { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .bh { display: flex; align-items: center; gap: 12px; padding: 14px 18px 10px; border-bottom: 1px solid var(--line); }
+  .bh .ttl { font-size: 22px; font-weight: 600; line-height: 1.15; }
+  .bh .sub { font-size: 14px; color: var(--dim); margin-top: 2px; }
+  .bh .cnt { margin-left: auto; font-family: var(--digit); font-weight: 800; font-size: 34px; }
+  .board.b1 .cnt, .board.b1 .ttl { color: var(--red); } .board.b2 .cnt, .board.b2 .ttl { color: var(--amber); } .board.b3 .cnt, .board.b3 .ttl { color: var(--ok); }
+  .list { overflow: hidden; position: relative; flex: 1; max-height: 640px; }
+  .list.scroll { overflow-y: auto; scrollbar-width: none; } .list.scroll::-webkit-scrollbar { display: none; }
+  .row { padding: 11px 18px 12px; border-bottom: 1px solid rgba(var(--rgb),.13); display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: start; }
+  .row:nth-child(even) { background: rgba(var(--rgb),.03); }
+  .row.late { box-shadow: inset 4px 0 0 var(--red); background: linear-gradient(90deg, rgba(255,93,115,.10), transparent 40%); }
+  .r1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .tag { font-size: 14px; font-weight: 600; padding: 2px 10px; border: 1px solid currentColor; white-space: nowrap; }
+  .tag.shopee { color: var(--shopee); background: rgba(255,122,26,.10); } .tag.out { color: var(--violet); background: rgba(180,140,255,.10); }
+  .tag.br { color: var(--acc); background: rgba(var(--rgb),.08); } .tag.mt { color: var(--dim); border-color: rgba(127,179,194,.5); font-weight: 400; }
+  .oid { font-family: var(--mono); font-weight: 700; font-size: 20px; letter-spacing: .02em; color: #fff; }
+  .trk { font-family: var(--mono); font-size: 16px; color: var(--acc); letter-spacing: .02em; }
+  .trk.none { color: var(--red); font-family: var(--thai); font-size: 15px; }
+  .age { text-align: right; line-height: 1.15; }
+  .age b { font-family: var(--digit); font-weight: 700; font-size: 20px; display: block; }
+  .age small { font-size: 13px; color: var(--dim); }
+  .age.g b { color: var(--ok); } .age.y b { color: var(--amber); } .age.r b { color: var(--red); text-shadow: 0 0 10px rgba(255,93,115,.6); }
+  .items { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  .it { display: inline-flex; align-items: baseline; gap: 7px; padding: 3px 11px; background: rgba(var(--rgb),.07); border: 1px solid rgba(var(--rgb),.3); font-size: 17px; }
+  .it .sku { font-family: var(--mono); font-weight: 600; } .it .nm { font-size: 14px; color: var(--dim); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .it .q { font-family: var(--digit); font-weight: 800; color: var(--amber); font-size: 19px; }
+  .pick { margin-left: auto; font-size: 14px; color: var(--dim); white-space: nowrap; } .pick b { font-family: var(--digit); font-size: 17px; color: var(--amber); }
+  .st { grid-column: 1 / -1; font-size: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .st .badge { padding: 1px 10px; font-weight: 500; border: 1px solid currentColor; }
+  .badge.red { color: var(--red); } .badge.amber { color: var(--amber); } .badge.ok { color: var(--ok); } .badge.dim { color: var(--dim); }
+  .st .note { color: var(--dim); }
+  .empty { padding: 28px 18px; color: var(--dim); font-size: 18px; text-align: center; }
+  /* compact rows (board 3) */
+  .board.b3 .row { padding: 8px 16px 9px; } .board.b3 .oid { font-size: 16px; } .board.b3 .it { font-size: 14px; padding: 1px 8px; } .board.b3 .it .q { font-size: 15px; }
+  .board.b3 .trk { font-size: 13px; }
+
+  footer { display: flex; justify-content: space-between; font-family: var(--digit); font-size: 11px; letter-spacing: .22em; color: var(--dim); padding: 0 6px; }
+  .legend { font-size: 14px; color: var(--dim); line-height: 1.55; padding: 10px 18px; border-top: 1px solid rgba(var(--rgb),.13); }
+  .legend b { color: var(--text); font-weight: 500; }
+
+  /* kiosk: full-screen, no page scroll (lists auto-scroll) */
+  @media (min-width: 901px) {
+    html, body { height: 100%; overflow: hidden; }
+    .app { height: 100vh; min-height: 0; }
+    .boards { min-height: 0; grid-template-rows: minmax(0, 1fr); }
+    .list { max-height: none; min-height: 0; }
+    .kpi .l, .kpi .n { white-space: nowrap; }
+  }
+  /* TV / big desktop */
+  @media (min-width: 1700px) { html { font-size: 17px; } }
+  @media (min-width: 2400px) { .app { zoom: 1.35; } }
+  /* laptop */
+  @media (max-width: 1500px) {
+    .boards { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0,1.6fr) minmax(0,1fr); } .board.b3 { grid-column: 1 / -1; }
+    .kpi .n { font-size: 46px; } .kpi .l { font-size: 17px; }
+    .brand .t1 { font-size: 15px; letter-spacing: .05em; } .brand .t2 { font-size: 9px; letter-spacing: .08em; white-space: normal; } .brand { gap: 12px; } .brand img { height: 36px; } .clock { font-size: 46px; }
+  }
+  /* mobile */
+  @media (max-width: 900px) {
+    .app { padding: 10px 10px 10px; gap: 10px; }
+    header { grid-template-columns: 1fr; gap: 8px; padding: 10px 14px; justify-items: center; text-align: center; }
+    .brand { justify-content: center; } .brand img { height: 34px; } .brand .t1 { font-size: 15px; letter-spacing: .06em; } .brand .t2 { font-size: 10px; margin-top: 4px; letter-spacing: .12em; white-space: normal; } .brand { flex-direction: column; gap: 8px; }
+    .clock { font-size: 54px; } .clock .sec { font-size: 28px; } .cdate { font-size: 16px; }
+    .status { justify-self: center; padding: 8px 16px; } .status .s1 { font-size: 17px; } .status .s2 { font-size: 13px; }
+    .kpis { grid-template-columns: 1fr 1fr; gap: 8px; } .kpi { padding: 10px 12px; gap: 10px; }
+    .kpi .n { font-size: 40px; } .kpi .l { font-size: 15px; } .kpi .s { font-size: 12px; }
+    .boards { grid-template-columns: 1fr; } .board.b3 { grid-column: auto; }
+    .list { max-height: none; } .row { padding: 10px 12px; } .oid { font-size: 18px; } .bh .ttl { font-size: 19px; } .chip { font-size: 15px; padding: 6px 12px; }
+    .bar .meta { margin-left: 0; text-align: left; width: 100%; }
+    .it .nm { max-width: 150px; }
+  }
+
+  /* ===== tabs / views ===== */
+  .tabs { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .tab { font-size: 19px; padding: 9px 22px; color: var(--dim); background: rgba(var(--rgb),.05); border: 1px solid rgba(var(--rgb),.3); cursor: pointer; user-select: none; font-weight: 500; }
+  .tab.on { color: var(--bg); background: var(--acc); border-color: var(--acc); font-weight: 600; box-shadow: 0 0 14px rgba(var(--rgb),.5); }
+  .tabmeta { margin-left: auto; font-size: 14px; color: var(--dim); }
+  .view { display: flex; flex-direction: column; gap: 14px; flex: 1; min-height: 0; }
+  .view[hidden] { display: none !important; }
+  .vscroll { overflow-y: auto; scrollbar-width: none; flex: 1; min-height: 0; padding-right: 2px; } .vscroll::-webkit-scrollbar { display: none; }
+  .note { font-size: 14px; color: var(--dim); line-height: 1.5; }
+  .warn { border: 1px solid rgba(255,204,102,.5); background: rgba(255,204,102,.07); color: #ffe3a3; padding: 8px 14px; font-size: 15px; line-height: 1.5; }
+  .vhead { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 18px; }
+  .vhead .vt { font-size: 24px; font-weight: 600; } .vhead .vs { font-size: 15px; color: var(--dim); }
+  .vhead .vr { margin-left: auto; text-align: right; font-size: 14px; color: var(--dim); line-height: 1.45; } .vhead .vr b { color: var(--text); font-weight: 500; }
+  /* morning list */
+  .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; padding: 2px; }
+  .mch { padding: 0; min-width: 0; } .mch.has { border-color: rgba(255,204,102,.55); box-shadow: 0 0 16px rgba(255,204,102,.12), inset 0 0 40px rgba(255,204,102,.04); }
+  .mch .h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; border-bottom: 1px solid rgba(var(--rgb),.2); }
+  .mch .no { font-family: var(--digit); font-weight: 800; font-size: 24px; color: var(--acc); width: 34px; }
+  .mch .nm { font-size: 19px; font-weight: 600; line-height: 1.2; } .mch .nm small { display: block; font-size: 13px; color: var(--dim); font-weight: 400; }
+  .mch .cn { margin-left: auto; font-family: var(--digit); font-weight: 800; font-size: 26px; color: var(--amber); }
+  .mch .its { padding: 8px 16px 12px; display: flex; flex-direction: column; gap: 5px; }
+  .mi { display: flex; align-items: baseline; gap: 10px; font-size: 19px; } .mi .t { flex: 1; min-width: 0; } .mi .q { font-family: var(--digit); font-weight: 800; color: var(--amber); font-size: 21px; white-space: nowrap; }
+  .mch .none { padding: 10px 16px 14px; color: var(--dim); font-size: 16px; }
+  .mch.nohas { opacity: .62; }
+  .badge2 { font-size: 13px; padding: 1px 9px; border: 1px solid currentColor; color: var(--amber); white-space: nowrap; font-weight: 500; }
+  /* score board */
+  .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: start; }
+  .pc { min-width: 0; display: flex; flex-direction: column; }
+  .pc .ph { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid rgba(var(--rgb),.2); }
+  .av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; flex: 0 0 auto; background: rgba(127,179,194,.15); border: 1px solid rgba(127,179,194,.5); }
+  .pc .pn { font-size: 21px; font-weight: 600; line-height: 1.1; } .pc .pr { font-size: 13px; color: var(--dim); border: 1px solid rgba(127,179,194,.4); padding: 0 8px; display: inline-block; margin-top: 3px; }
+  .pc .sc { margin-left: auto; text-align: right; } .pc .sc b { font-family: var(--digit); font-weight: 800; font-size: 38px; line-height: 1; display: block; } .pc .sc small { font-size: 13px; color: var(--dim); font-family: var(--digit); }
+  .pc.s-ok .sc b { color: var(--ok); text-shadow: 0 0 14px rgba(61,255,168,.5); } .pc.s-mid .sc b { color: var(--amber); } .pc.s-zero .sc b { color: #7a8ca0; }
+  .pc.s-ok .av { background: rgba(61,255,168,.15); border-color: var(--ok); } .pc.s-mid .av { background: rgba(255,204,102,.15); border-color: var(--amber); }
+  .pbar { height: 6px; background: rgba(var(--rgb),.1); } .pbar i { display: block; height: 100%; background: var(--acc); box-shadow: 0 0 8px var(--acc); } .pc.s-ok .pbar i { background: var(--ok); } .pc.s-mid .pbar i { background: var(--amber); }
+  .pb { padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .pl { font-size: 12px; letter-spacing: .12em; color: var(--dim); font-family: var(--digit); padding: 2px 4px; }
+  .w { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px; border: 1px solid rgba(var(--rgb),.25); background: rgba(var(--rgb),.05); font-size: 17px; }
+  .w .m { font-weight: 600; font-family: var(--mono); } .w .q { margin-left: auto; font-family: var(--digit); font-weight: 800; font-size: 18px; }
+  .w.new { border-color: rgba(80,140,255,.5); background: rgba(80,140,255,.08); } .w.new .q { color: #8db4ff; }
+  .w.old { border-color: rgba(255,93,115,.4); background: rgba(255,93,115,.07); } .w.old .q { color: var(--red); }
+  .tg { font-size: 11px; font-weight: 700; padding: 0 7px; letter-spacing: .06em; border: 1px solid currentColor; font-family: var(--digit); }
+  .tg.n { color: #8db4ff; } .tg.o { color: var(--red); } .tg.d { color: var(--amber); } .tg.d.hi { color: #fff; background: rgba(255,93,115,.85); border-color: var(--red); }
+  .task { font-size: 15px; color: var(--text); opacity: .9; padding: 4px 10px; border-left: 2px solid rgba(var(--rgb),.4); }
+  .pfoot { padding: 7px 12px; font-size: 14px; border-top: 1px solid rgba(var(--rgb),.2); color: var(--dim); display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+  .absent { opacity: .55; }
+  /* history table */
+  .tblw { overflow-x: auto; } table.h { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 520px; }
+  table.h th, table.h td { padding: 6px 10px; text-align: center; border-bottom: 1px solid rgba(var(--rgb),.12); white-space: nowrap; }
+  table.h th { color: var(--acc); font-weight: 600; font-size: 15px; position: sticky; top: 0; background: #031321; } table.h td:first-child, table.h th:first-child { text-align: left; }
+  table.h td.v { font-family: var(--digit); font-weight: 700; } .c-ok { color: var(--ok); } .c-mid { color: var(--amber); } .c-zero { color: #6c8091; } .c-na { color: var(--dim); font-weight: 400 !important; font-family: var(--thai) !important; font-size: 13px; }
+  table.h tr.sum td { border-top: 2px solid var(--line); font-weight: 700; background: rgba(var(--rgb),.06); } table.h tr.sum td.v { font-size: 18px; color: var(--acc); }
+  table.h tr.sub td { color: var(--dim); font-size: 13px; }
+  .covbox { padding: 12px 18px; font-size: 14px; color: var(--dim); line-height: 1.6; } .covbox b { color: var(--text); font-weight: 500; }
+  .pat { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 18px; align-items: stretch; } .pat .st1 { flex: 1 1 160px; border: 1px solid rgba(var(--rgb),.3); background: rgba(var(--rgb),.05); padding: 8px 12px; font-size: 14px; } .pat .st1 b { display: block; color: var(--acc); font-family: var(--digit); font-size: 15px; margin-bottom: 2px; }
+  @media (min-width: 901px) { .view { min-height: 0; } }
+  @media (max-width: 1500px) { .pgrid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 900px) {
+    .tab { font-size: 15px; padding: 7px 12px; } .tabmeta { width: 100%; margin-left: 0; }
+    .pgrid { grid-template-columns: 1fr; } .mgrid { grid-template-columns: 1fr; }
+    .vhead .vt { font-size: 19px; } .vhead .vr { margin-left: 0; text-align: left; width: 100%; }
+    .vscroll { overflow: visible; } .view { flex: none; }
+  }
+</style>
+</head>
+<body>
+<div class="vignette"></div><div class="frame"><i></i></div>
+<div class="app">
+  <header class="panel">
+    <span class="corner c1"></span><span class="corner c2"></span>
+    <div class="brand">
+      <img src="assets/logo.png" alt="ULKA">
+      <div><div class="t1">ULKA SM · PACKING BOARD</div><div class="t2">ทีมสต็อค &amp; แพ็ค · ออเดอร์ที่ต้องเตรียมแพ็ค</div></div>
+    </div>
+    <div class="clockwrap"><div class="clock" id="clock">--:--</div><div class="cdate" id="cdate"></div></div>
+    <div class="status" id="statusbox"><span class="dot"></span><div><div class="s1" id="s1">—</div><div class="s2" id="s2"></div></div></div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <span class="tab on" data-v="pack">📦 ออเดอร์ที่ต้องแพ็ค</span>
+    <span class="tab" data-v="morning">🌅 ลิสต์ส่งตอนเช้า</span>
+    <span class="tab" data-v="score">🏆 กระดานคะแนนโมดิฟาย</span>
+    <span class="tabmeta" id="tabmeta"></span>
+  </nav>
+<div class="view" id="v-pack">
+  <section class="kpis" id="kpis"></section>
+
+  <div class="bar">
+    <span class="chip on" data-ch="all">ทั้งหมด</span>
+    <span class="chip" data-ch="shopee">Shopee</span>
+    <span class="chip" data-ch="out">ออเดอร์นอก</span>
+    <span class="chip" data-br="">ทุกสาขา</span>
+    <span class="chip" data-br="หลัก">หลัก</span><span class="chip" data-br="ดอน">ดอน</span><span class="chip" data-br="ตรัง">ตรัง</span>
+    <div class="meta" id="meta"></div>
+  </div>
+
+  <main class="boards">
+    <section class="panel board b1"><span class="corner c1"></span><span class="corner c2"></span>
+      <div class="bh"><div><div class="ttl">🔥 ต้องแพ็คตอนนี้</div><div class="sub">ยังไม่มีเลขพัสดุ / ยังไม่ได้เตรียมจัดส่ง · เก่าสุดขึ้นก่อน</div></div><div class="cnt" id="c1">0</div></div>
+      <div class="list" id="l1"></div>
+    </section>
+    <section class="panel board b2"><span class="corner c1"></span><span class="corner c2"></span>
+      <div class="bh"><div><div class="ttl">📦 แพ็คแล้ว · สถานะยังไม่เปลี่ยน</div><div class="sub">ออกเลขพัสดุแล้ว แต่ยังเป็น «ที่ต้องจัดส่ง» · รอขนส่งมารับ/สแกน</div></div><div class="cnt" id="c2">0</div></div>
+      <div class="list" id="l2"></div>
+    </section>
+    <section class="panel board b3"><span class="corner c1"></span><span class="corner c2"></span>
+      <div class="bh"><div><div class="ttl">✅ ส่งแล้ว · สถานะเปลี่ยนแล้ว</div><div class="sub">Shopee «การจัดส่ง» (ขนส่งรับแล้ว) · ล่าสุดก่อน</div></div><div class="cnt" id="c3">0</div></div>
+      <div class="list" id="l3"></div>
+    </section>
+  </main>
+</div>
+<div class="view" id="v-morning" hidden></div>
+<div class="view" id="v-score" hidden></div>
+  <footer><div>ULKA · SM PACKING BOARD · PREVIEW</div><div id="foot"></div><div>ASIA/BANGKOK</div></footer>
+</div>
+
+<script src="data/data.js"></script>
+<script src="data/sm.js"></script>
+<script>
+/* ===== Same schedule as Local AI "ULKA CLOCK" (Mac/PC HUD). Edit here if the HUD schedule changes. ===== */
+const SCHEDULE = [
+  { s: "06:00", e: "08:00", kind: "early" },
+  { s: "08:00", e: "09:40", kind: "work" },
+  { s: "09:40", e: "10:00", kind: "break", set: "A", name: "พักเบรกเช้า" },
+  { s: "10:00", e: "10:20", kind: "break", set: "B", name: "พักเบรกเช้า" },
+  { s: "10:20", e: "11:30", kind: "work" },
+  { s: "11:30", e: "12:30", kind: "lunch", set: "1", name: "พักเที่ยง" },
+  { s: "12:30", e: "13:30", kind: "lunch", set: "2", name: "พักเที่ยง" },
+  { s: "13:30", e: "14:40", kind: "work" },
+  { s: "14:40", e: "15:00", kind: "break", set: "A", name: "พักเบรกบ่าย" },
+  { s: "15:00", e: "15:20", kind: "break", set: "B", name: "พักเบรกบ่าย" },
+  { s: "15:20", e: "17:40", kind: "work" },
+  { s: "17:40", e: "18:10", kind: "off" },
+  { s: "18:10", e: "21:10", kind: "ot" },
+  { s: "21:10", e: "06:00", kind: "home" }
+];
+const HOLIDAY_DOW = [0];
+const COLORS = { early: "#ffc54d", work: "#00f3ff", break: "#3dffa8", lunch: "#ff9f5a", off: "#7a8ca0", ot: "#b48cff", home: "#5b7cff", holiday: "#5fe3c0" };
+const TH_DAYS = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
+const TH_MON = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const pad = n => String(n).padStart(2, "0");
+const toMin = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+const setWord = s => (s === "A" || s === "B") ? "ชุด " + s : "ชุด " + s;
+function label(p) {
+  switch (p.kind) {
+    case "early": return "มาก่อนเวลา"; case "work": return "เวลาทำงาน";
+    case "break": case "lunch": return `${p.name} ${setWord(p.set)}`;
+    case "off": return "เลิกงาน"; case "ot": return "OT MODE ⚡"; case "home": return "หมดเวลา OT · กลับบ้าน";
+  }
+}
+function findPeriod(sec) {
+  const min = sec / 60;
+  for (let i = 0; i < SCHEDULE.length; i++) {
+    const p = SCHEDULE[i]; const a = toMin(p.s), b = toMin(p.e);
+    if (b <= a) { if (min >= a || min < b) { const st = min >= a ? a : a - 1440; return { p, end: (st + (b + 1440 - a)) * 60 }; } }
+    else if (min >= a && min < b) return { p, end: b * 60 };
+  }
+  return { p: SCHEDULE[0], end: 0 };
+}
+/* time source: real clock, or ?t=HH:MM[:SS]&d=YYYY-MM-DD (&freeze=1) */
+const params = new URLSearchParams(location.search);
+let offsetMs = 0, fixedMs = null;
+if (params.get("t") || params.get("d")) {
+  const nb = new Date(Date.now() + 7 * 3600e3);
+  const [Y, M, D] = (params.get("d") || `${nb.getUTCFullYear()}-${nb.getUTCMonth() + 1}-${nb.getUTCDate()}`).split("-").map(Number);
+  const [h, m, s] = (params.get("t") || `${nb.getUTCHours()}:${nb.getUTCMinutes()}:${nb.getUTCSeconds()}`).split(":").map(Number);
+  const target = Date.UTC(Y, M - 1, D, h, m, s || 0) - 7 * 3600e3;
+  offsetMs = target - Date.now(); if (params.get("freeze") === "1") fixedMs = target;
+}
+const nowMs = () => fixedMs !== null ? fixedMs : Date.now() + offsetMs;
+function bkk(ms) { const x = new Date(ms + 7 * 3600e3);
+  return { h: x.getUTCHours(), m: x.getUTCMinutes(), s: x.getUTCSeconds(), sec: x.getUTCHours() * 3600 + x.getUTCMinutes() * 60 + x.getUTCSeconds(), date: x, dow: x.getUTCDay() }; }
+const $ = id => document.getElementById(id);
+const hms = s => `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+
+function tickClock() {
+  const b = bkk(nowMs());
+  $("clock").innerHTML = `${pad(b.h)}:${pad(b.m)}<span class="sec">:${pad(b.s)}</span>`;
+  $("cdate").textContent = `วัน${TH_DAYS[b.dow]}ที่ ${b.date.getUTCDate()} ${TH_MON[b.date.getUTCMonth()]} ${b.date.getUTCFullYear() + 543}`;
+  const box = $("statusbox");
+  if (HOLIDAY_DOW.includes(b.dow)) { $("s1").textContent = "วันหยุดบริษัท"; $("s2").textContent = "ทั้งวัน"; box.style.setProperty("--acc", COLORS.holiday); return; }
+  const cur = findPeriod(b.sec); let left = cur.end - b.sec; if (left < 0) left += 86400; if (left > 86400) left -= 86400;
+  box.style.setProperty("--acc", COLORS[cur.p.kind]); box.style.color = COLORS[cur.p.kind];
+  $("s1").textContent = label(cur.p);
+  $("s2").textContent = cur.p.kind === "home" ? `${cur.p.s}–${cur.p.e}` : `${cur.p.s}–${cur.p.e} · เหลืออีก ${left >= 3600 ? Math.floor(left / 3600) + " ชม. " + pad(Math.floor(left % 3600 / 60)) + " น." : hms(left)}`;
+}
+
+/* ===================== packing data ===================== */
+const D = window.SM_DATA || { shopee: [], outside: [], counts: {} };
+let fCh = params.get("ch") === "shopee" ? "shopee" : params.get("ch") === "outside" ? "out" : "all", fBr = "";
+const tsOf = s => s ? Date.parse(s.replace(" ", "T") + ":00+07:00") : NaN;
+function ageParts(ms) { const m = Math.max(0, Math.floor(ms / 60000)); const d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60;
+  return d > 0 ? `${d} วัน ${h} ชม.` : h > 0 ? `${h} ชม. ${pad(mi)} น.` : `${mi} นาที`; }
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmtShort = s => { if (!s) return ""; const [d, t] = s.split(" "); const [, M, DD] = d.split("-"); return `${+DD}/${+M} ${t}`; };
+
+function norm() {
+  const all = [];
+  (D.shopee || []).forEach(o => all.push({ ch: "shopee", id: o.id, group: o.group, created: o.created, tracking: o.tracking, branch: "", method: o.courier || "Shopee",
+    items: o.items.map(i => ({ sku: i.sku, name: i.name, qty: i.qty })), due: o.due, shipped: o.shipped, status: o.status }));
+  (D.outside || []).forEach(o => all.push({ ch: "out", id: o.id, group: o.group, created: o.created, tracking: o.tracking, branch: o.branch, method: o.method, plat: o.platform,
+    items: o.items.map(i => ({ sku: i.sku, name: i.name, qty: i.qty })), pay: o.pay_status, status: "ออเดอร์นอก" }));
+  return all;
+}
+function rowHtml(o, now) {
+  const ct = tsOf(o.created), age = now - ct;
+  const dueTs = o.due ? tsOf(o.due.slice(0, 16)) : NaN;
+  const overdue = (o.group === "to_pack" || o.group === "packed_wait") && !isNaN(dueTs) && now > dueTs;
+  const waitingGroup = o.group === "to_pack" || o.group === "packed_wait";
+  const hrs = age / 3600e3;
+  const cls = !waitingGroup ? "g" : (hrs >= 24 || overdue) ? "r" : hrs >= 6 ? "y" : "g";
+  const tag = o.ch === "shopee" ? `<span class="tag shopee">Shopee</span>` : `<span class="tag out">ออเดอร์นอก</span>`;
+  const br = o.branch ? `<span class="tag br">${esc(o.branch)}</span>` : "";
+  const mt = o.ch === "out" && o.method ? `<span class="tag mt">${esc(o.method)}</span>` : (o.ch === "shopee" && o.method ? `<span class="tag mt">${esc(o.method)}</span>` : "");
+  const trk = o.tracking ? `<span class="trk">${esc(o.tracking)}</span>` : `<span class="trk none">ยังไม่มีเลขพัสดุ</span>`;
+  const total = o.items.reduce((a, i) => a + (i.qty || 0), 0);
+  const its = o.items.map(i => `<span class="it"><span class="sku">${esc(i.sku || i.name.slice(0, 26))}</span>${i.sku && i.name ? `<span class="nm">${esc(i.name)}</span>` : ""}<span class="q">×${i.qty}</span></span>`).join("");
+  let st = "";
+  if (o.group === "to_pack") st = `<span class="badge red">ต้องแพ็ค</span>` + (o.ch === "shopee" ? `<span class="note">Shopee: ที่ต้องจัดส่ง · ยังไม่ออกเลขพัสดุ</span>` : `<span class="note">ยังไม่มีเลขพัสดุ/ไม่มีสถานะแพ็คในชีต</span>`);
+  else if (o.group === "packed_wait") st = `<span class="badge amber">แพ็คแล้ว · สถานะยังไม่เปลี่ยน</span>` + (o.ch === "shopee" ? `<span class="note">ยังเป็น «ที่ต้องจัดส่ง» · ขนส่งยังไม่รับ</span>` : `<span class="note">มีเลขพัสดุแล้ว · ไม่มีสถานะขนส่งในชีต</span>`);
+  else if (o.group === "shipped") st = `<span class="badge ok">การจัดส่ง</span>` + (o.shipped ? `<span class="note">ขนส่งรับ ${fmtShort(o.shipped)}</span>` : "");
+  if (overdue) st += `<span class="badge red">เลยกำหนดส่ง ${fmtShort(o.due)}</span>`;
+  else if (waitingGroup && o.due) st += `<span class="badge dim">ส่งภายใน ${fmtShort(o.due)}</span>`;
+  return `<div class="row${overdue || (waitingGroup && hrs >= 24) ? " late" : ""}">
+    <div class="r1">${tag}${br}<span class="oid">${esc(o.id)}</span>${mt}</div>
+    <div class="age ${cls}"><b>${ageParts(age)}</b><small>สั่ง ${fmtShort(o.created)}</small></div>
+    <div class="r1">${trk}</div><div></div>
+    <div class="items">${its}<span class="pick">หยิบ <b>${total}</b> ชิ้น</span></div>
+    <div class="st">${st}</div>
+  </div>`;
+}
+function render() {
+  const now = nowMs();
+  let all = norm().filter(o => (fCh === "all" || o.ch === fCh) && (!fBr || o.ch === "shopee" ? (!fBr || false) : o.branch === fBr));
+  if (fBr) all = all.filter(o => o.ch === "out" && o.branch === fBr);
+  const by = g => all.filter(o => o.group === g);
+  const L1 = by("to_pack").sort((a, b) => tsOf(a.created) - tsOf(b.created));
+  const L2 = by("packed_wait").sort((a, b) => tsOf(a.created) - tsOf(b.created));
+  const L3 = by("shipped").sort((a, b) => tsOf(b.created) - tsOf(a.created));
+  const nShopee = k => all.filter(o => o.ch === "shopee" && o.group === k).length, nOut = k => all.filter(o => o.ch === "out" && o.group === k).length;
+  const oldest = [...L1, ...L2].reduce((m, o) => Math.max(m, now - tsOf(o.created)), 0);
+  const late = [...L1, ...L2].filter(o => o.due && now > tsOf(o.due.slice(0, 16))).length;
+  const kp = (cls, n, l, s) => `<div class="panel kpi ${cls}"><span class="corner c1"></span><span class="corner c2"></span><div class="n">${n}</div><div><div class="l">${l}</div><div class="s">${s}</div></div></div>`;
+  $("kpis").innerHTML =
+    kp("red", L1.length, "ต้องแพ็คตอนนี้", `Shopee ${nShopee("to_pack")} · ออเดอร์นอก ${nOut("to_pack")}`) +
+    kp("amber", L2.length, "แพ็คแล้ว สถานะยังไม่เปลี่ยน", `Shopee ${nShopee("packed_wait")} · ออเดอร์นอก ${nOut("packed_wait")}`) +
+    kp("ok", L3.length, "ส่งแล้ว สถานะเปลี่ยนแล้ว", `Shopee «การจัดส่ง»`) +
+    kp("cyan small", oldest ? ageParts(oldest).replace(" ชม.", "ชม").replace(" วัน ", "ว ") : "—", "ออเดอร์ที่รอนานสุด", late ? `เลยกำหนดส่ง ${late} ออเดอร์` : "ยังไม่มีออเดอร์เลยกำหนด");
+  $("c1").textContent = L1.length; $("c2").textContent = L2.length; $("c3").textContent = L3.length;
+  $("l1").innerHTML = L1.map(o => rowHtml(o, now)).join("") || `<div class="empty">🎉 ไม่มีออเดอร์ค้างแพ็ค</div>`;
+  $("l2").innerHTML = L2.map(o => rowHtml(o, now)).join("") || `<div class="empty">ไม่มีรายการ</div>`;
+  $("l3").innerHTML = L3.slice(0, 12).map(o => rowHtml(o, now)).join("") || `<div class="empty">ไม่มีรายการ</div>`;
+  const gen = D.generated_at ? D.generated_at.replace("T", " ").slice(0, 16) : "—";
+  const done = (D.counts && D.counts.shopee && D.counts.shopee.done) || 0;
+  $("meta").innerHTML = `ข้อมูลล่าสุด <b>${esc(gen)}</b> (เวลาไทย) · Shopee export <b>${esc((D.shopee_export_parsed_at || "").replace("T", " ").replace("+07:00",""))}</b><br>ออเดอร์นอก: ${D.outside_window_days || 3} วันล่าสุด · Shopee สำเร็จ/ผู้ซื้อรับแล้ว ${done} (ไม่แสดง)`;
+  $("foot").textContent = `${esc(D.shopee_source || "")}`;
+}
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  if (c.dataset.ch !== undefined) { fCh = c.dataset.ch; document.querySelectorAll(".chip[data-ch]").forEach(x => x.classList.toggle("on", x === c)); }
+  if (c.dataset.br !== undefined) { fBr = c.dataset.br; document.querySelectorAll(".chip[data-br]").forEach(x => x.classList.toggle("on", x === c)); if (fBr) { fCh = "out"; document.querySelectorAll(".chip[data-ch]").forEach(x => x.classList.toggle("on", x.dataset.ch === "out")); } }
+  render(); autoscrollInit();
+}));
+document.querySelector('.chip[data-br=""]').classList.add("on");
+document.querySelectorAll(".chip[data-ch]").forEach(x => x.classList.toggle("on", x.dataset.ch === fCh));
+
+/* TV mode: slowly auto-scroll lists that overflow (stops on touch / ?noscroll=1) */
+let asTimers = [];
+function autoscrollInit() {
+  asTimers.forEach(clearInterval); asTimers = [];
+  if (params.get("noscroll") === "1") return;
+  ["l1", "l2", "l3", "vs-morning", "vs-score"].forEach(id => { const el = $(id); if (!el || !el.offsetParent) return;
+    if (el.scrollHeight <= el.clientHeight + 4) { el.classList.remove("scroll"); return; }
+    el.classList.add("scroll"); let dir = 1, hold = 0, paused = false;
+    el.addEventListener("touchstart", () => paused = true, { passive: true }); el.addEventListener("mouseenter", () => paused = true); el.addEventListener("mouseleave", () => paused = false);
+    asTimers.push(setInterval(() => { if (paused) return; if (hold > 0) { hold--; return; }
+      el.scrollTop += dir; if (el.scrollTop + el.clientHeight >= el.scrollHeight - 1) { dir = -1; hold = 60; } else if (el.scrollTop <= 0) { dir = 1; hold = 60; } }, 40)); });
+}
+tickClock(); render(); autoscrollInit();
+setInterval(tickClock, 1000);
+setInterval(render, 30000);          // refresh ages
+
+/* ===================== tabs ===================== */
+const T = window.SM_TEAM || null;
+const TS = d => d ? Date.parse(String(d).replace(" ", "T").replace(/([+-]\d\d:\d\d|Z)?$/, m => m || "+07:00")) : NaN;
+const fdate = iso => { const [y, m, d] = iso.slice(0, 10).split("-").map(Number); return `${d} ${TH_MON[m - 1]}`; };
+const fdt = iso => { const m = iso.match(/(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)/); return `${+m[3]} ${TH_MON[+m[2] - 1]} ${m[4]}:${m[5]}`; };
+const fnum = v => (typeof v === "number") ? v.toFixed(2) : v;
+const scCls = v => v >= 12 ? "ok" : v > 0 ? "mid" : "zero";
+
+function renderMorning() {
+  const el = $("v-morning"); if (!T) { el.innerHTML = '<div class="empty">ไม่มีข้อมูล LINE</div>'; return; }
+  const M = T.morning, ch = M.channels, withItems = ch.filter(c => !c.empty);
+  const nLines = withItems.reduce((a, c) => a + c.items.length, 0);
+  const b = bkk(nowMs()); const left15 = 15 * 3600 - b.sec;
+  let html = `<div class="panel vhead"><span class="corner c1"></span><span class="corner c2"></span>
+    <div><div class="vt">🌅 ออเดอร์ที่ต้องจัดส่งภายในวันนี้</div><div class="vs">ลิสต์ตอนเช้าของ ${esc(M.poster)} ในกลุ่ม LINE «SM ทีมสต็อคและโมดิฟาย» · จัดตามช่องทางเดิมของโพสต์</div></div>
+    <div class="vr">โพสต์ <b>${fdt(M.post_time)} น.</b> (ฉบับแก้ไข${M.earlier_post.length ? " · ฉบับแรก " + fdt(M.earlier_post[0]).split(" ").slice(-1) : ""})<br>มีของ <b>${withItems.length}</b> จาก ${ch.length} ช่องทาง · <b>${nLines}</b> รายการ</div></div>
+    <div class="warn">ℹ️ ${esc(M.note)} · รายการเป็น «รุ่น + จำนวน» ตามที่แมนโพสต์ ไม่มีเลขออเดอร์/แทร็กกิ้ง (ดูเลขออเดอร์ในแท็บ «ออเดอร์ที่ต้องแพ็ค»)</div>
+    <div class="vscroll" id="vs-morning"><div class="mgrid">`;
+  ch.forEach(c => {
+    const has = !c.empty; const nm = c.name.replace(/\s*,\s*$/, ""); const m = nm.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+    let badge = "";
+    if (c.note) { const t = left15 > 0 && b.dow !== 0 ? `${Math.floor(left15 / 3600)} ชม. ${pad(Math.floor(left15 % 3600 / 60))} น.` : ""; badge = `<span class="badge2">⏰ ${esc(c.note.replace(/น\.?$/, "น."))}${t ? " · อีก " + t : ""}</span>`; }
+    html += `<section class="panel mch ${has ? "has" : "nohas"}"><span class="corner c1"></span><span class="corner c2"></span>
+      <div class="h"><span class="no">${c.no}</span><div class="nm">${esc(m ? m[1] : nm)}${m ? `<small>${esc(m[2])}</small>` : ""}</div>${has ? `<span class="cn">${c.items.length}</span>` : ""}${badge}</div>
+      ${has ? `<div class="its">${c.items.map(i => `<div class="mi"><span class="t">${esc(i.name)}</span><span class="q">${esc(i.qty ? (/ออเดอร์/.test(i.qty) ? i.qty : "×" + i.qty) : "")}</span></div>`).join("")}</div>`
+            : `<div class="none">${esc(c.empty_text || "ไม่มีออเดอร์")}</div>`}</section>`;
+  });
+  html += `</div></div>`; el.innerHTML = html;
+}
+function personCard(p) {
+  const sc = p.score, cls = typeof sc === "number" ? scCls(sc) : "zero";
+  const pct = typeof sc === "number" ? Math.min(100, sc / 12 * 100) : 0;
+  const isPack = p.role === "แพ็ค";
+  const newRows = p.new.map(n => `<div class="w new"><span class="m">${esc(n.model)}</span><span class="tg n">NEW WORK</span><span class="q">× ${n.qty}</span></div>`).join("");
+  const oldRows = p.old.map(o => `<div class="w old"><span class="m">${esc(o.model)}</span><span class="tg o">OLD WORK</span><span class="tg d ${o.days >= 4 ? "hi" : ""}">ค้าง ${o.days} วัน</span><span class="q">× ${o.qty}</span></div>`).join("");
+  const tasks = p.tasks.map(t => `<div class="task">📌 ${esc(t)}</div>`).join("");
+  const duties = p.duties.map(t => `<div class="task">📦 ${esc(t)}</div>`).join("");
+  const newQ = p.new.reduce((a, n) => a + n.qty, 0);
+  return `<section class="panel pc s-${cls}"><span class="corner c1"></span><span class="corner c2"></span>
+    <div class="ph"><span class="av">${isPack ? "📦" : "👤"}</span><div><div class="pn">${esc(p.name)}</div><span class="pr">${esc(p.role)}</span></div>
+      <div class="sc"><b>${typeof sc === "number" ? sc.toFixed(2) : "—"}</b><small>/ 12 PT</small></div></div>
+    <div class="pbar"><i style="width:${pct}%"></i></div>
+    <div class="pb">
+      ${isPack ? `<div class="pl">PACKING WORK · หน้าที่ประจำวัน</div>${duties}` : `<div class="pl">งานที่ได้รับมอบหมาย</div>${newRows}${tasks}${oldRows ? `<div class="pl" style="color:var(--red)">⚠ งานค้าง (ไม่ได้คะแนนเพิ่มในยอดรายวัน)</div>${oldRows}` : ""}`}
+    </div>
+    <div class="pfoot"><span>${isPack ? "ไม่มีคะแนน (บทบาทแพ็ค)" : `งานใหม่ ${newQ} เครื่อง · งานค้าง ${p.old_total} เครื่อง`}</span><span>${esc(p.board_label)}</span></div></section>`;
+}
+function renderScore() {
+  const el = $("v-score"); if (!T) { el.innerHTML = '<div class="empty">ไม่มีข้อมูล LINE</div>'; return; }
+  const B = T.board, P = T.people, cov = T.coverage, pat = T.pattern;
+  const order = ["นักรบ", "อามิน", "A", "Htet", "แมน"]; const people = order.map(n => B.people.find(p => p.name === n)).filter(Boolean);
+  let html = `<div class="panel vhead"><span class="corner c1"></span><span class="corner c2"></span>
+    <div><div class="vt">🏆 ${esc(B.title)}</div><div class="vs">กระดานคะแนนโมดิฟาย · เป้า ${B.target} pt ต่อคนต่อวัน · โพสต์โดย ${esc(B.poster)} เวลา <b style="color:var(--text);font-weight:500">${fdt(B.posted)} น.</b></div></div>
+    <div class="vr">คะแนนอ่านจากภาพกระดานที่แบงค์โพสต์ (ตรวจด้วยตาแล้ว)<br>งานใหม่/งานค้างอ่านจากข้อความแผน modify ของแบงค์</div></div>
+    <div class="warn">⚠️ คะแนนบนกระดาน = <b>คะแนนของงานที่ได้รับมอบหมาย (แผนของวันนั้น ซึ่งแบงค์โพสต์คืนก่อน)</b> ไม่ใช่ผลงานที่ทำเสร็จสิ้นวัน · งานค้าง (OLD WORK) ไม่ได้คะแนนเพิ่มในยอดรายวัน · แบงค์ไม่เคยโพสต์ยอดรายเดือน
+      · Dear ไม่มีการ์ดบนกระดาน 1–3 ธ.ค. · Htet/แมน ไม่มีรูปการ์ดละเอียดวันนี้ (ใช้ข้อความแผน) · ฉบับแรก 00:08 (นักรบ/อามิน 9.96, Htet 4.42) ถูกลบ ใช้ฉบับ 00:11</div>
+    <div class="vscroll" id="vs-score">
+    <div class="pgrid">${people.map(personCard).join("")}<section class="panel pc absent"><div class="ph"><span class="av">👤</span><div><div class="pn">Dear</div><span class="pr">โมดิฟาย</span></div><div class="sc"><b>—</b><small>/ 12 PT</small></div></div><div class="pb"><div class="task">ไม่มีการ์ดของ Dear บนกระดาน 1–3 ธ.ค. (ภาพไม่แสดงการ์ด จึงไม่ใส่ตัวเลข)</div></div></section></div>`;
+  // history
+  const days = T.daily.slice().reverse();
+  const cell = (d, p) => { const v = d.scores[p]; if (v === null) return `<td class="v c-na" title="อ่านจากภาพไม่ได้ (การ์ดถูกตัดขอบภาพ)">ไม่ชัด</td>`; if (v === "absent") return `<td class="v c-na" title="ไม่มีการ์ดของคนนี้บนกระดานวันนั้น">—</td>`;
+    return `<td class="v c-${scCls(v)}">${v.toFixed(2)}${d.clip.includes(p) ? '<sup title="ตัวเลขถูกตัดขอบภาพบางส่วน">*</sup>' : ""}</td>`; };
+  const hist = `<section class="panel" style="margin-top:12px"><span class="corner c1"></span><span class="corner c2"></span>
+    <div class="vhead" style="padding-bottom:4px"><div><div class="vt" style="font-size:20px">📅 คะแนนบนกระดานรายวัน ${fdate(T.daily[0].date)} – ${fdate(T.daily[T.daily.length - 1].date)}</div>
+      <div class="vs">แถว = วันที่บนหัวภาพ (โพสต์คืนก่อนหน้า) · สีเขียว ≥12 · เหลือง 0–12 · เทา 0 · «ไม่ชัด» = อ่านจากภาพไม่ได้ ปล่อยว่าง · «—» = ไม่มีการ์ดบนกระดาน</div></div></div>
+    <div class="tblw"><table class="h"><thead><tr><th>วันที่</th>${P.map(p => `<th>${esc(p)}</th>`).join("")}</tr></thead><tbody>
+    ${days.map(d => `<tr><td>${fdate(d.date)} <span class="c-na" style="font-size:12px">โพสต์ ${d.posted.slice(5, 10).replace("-", "/")} ${d.posted.slice(11)}</span></td>${P.map(p => cell(d, p)).join("")}</tr>`).join("")}
+    <tr class="sum"><td>Σ ผลรวมคะแนนบนกระดานรายวัน (เฉพาะวันที่อ่านได้)</td>${P.map(p => `<td class="v">${T.sums[p].sum.toFixed(2)}</td>`).join("")}</tr>
+    <tr class="sub"><td>จำนวนวันที่อ่านได้</td>${P.map(p => `<td>${T.sums[p].n_read} / ${T.daily.length}</td>`).join("")}</tr>
+    <tr class="sub"><td>วันที่อ่านไม่ได้ / ไม่มีการ์ด</td>${P.map(p => { const s = T.sums[p]; const t = [s.missing_unreadable.length ? `ไม่ชัด ${s.missing_unreadable.map(x => +x.slice(8)).join(",")}` : "", s.absent.length ? `ไม่มีการ์ด ${s.absent.map(x => +x.slice(8)).join(",")}` : ""].filter(Boolean).join(" · "); return `<td style="white-space:normal;font-size:12px">${t || "—"}</td>`; }).join("")}</tr>
+    </tbody></table></div>
+    <div class="covbox"><b>วิธีอ่านผลรวม:</b> Σ คือการบวกคะแนนที่แสดงบนกระดานรายวันเท่าที่อ่านได้ <b>ไม่ใช่ «คะแนนรายเดือนของแบงค์»</b> (ไม่มีการโพสต์ยอดเดือนต่อคน) และไม่ใช่ผลงานที่ทำเสร็จ · แมน (แพ็ค) ขึ้น 0.00 ทุกวัน = ไม่ได้ให้คะแนนโมดิฟาย · * ตัวเลขถูกตัดขอบภาพบางส่วนแต่ยังอ่านได้<br>
+    <b>ช่วงข้อมูล:</b> แชท ${fdt(cov.chat_from.replace(" ", "T"))} – ${fdt(cov.chat_to.replace(" ", "T"))} · <b>ขาด ${esc(cov.gap)}</b> · ไม่มีกระดานวันที่ 10 (โพสต์คืน 9 พ.ย. นอกช่วงไฟล์), 15, 22, 29 พ.ย. (อาทิตย์)</div></section>
+    <section class="panel" style="margin-top:12px"><span class="corner c1"></span><span class="corner c2"></span>
+    <div class="vhead" style="padding-bottom:0"><div><div class="vt" style="font-size:20px">🧭 จังหวะงานของกลุ่ม SM (เรียนรู้จากแชท 1 เดือน)</div></div></div>
+    <div class="pat"><div class="st1"><b>~08:00</b>พี่แมน (บางวันนักรบ) โพสต์ «ออเดอร์ที่ต้องจัดส่ง» ตามช่องทาง · ค่ากลาง ${esc(pat.morning_median)} น. (${pat.morning_days} วันในไฟล์)</div>
+      <div class="st1"><b>ระหว่างวัน</b>งานโมดิฟาย · รูป Before/After · Finish รายเครื่อง · ติดตั้งเช็คก่อน 15:00</div>
+      <div class="st1"><b>17:30–18:30</b>แบงค์โพสต์ OT ทีมแพ็คและโมดิฟาย (2–3 ชม.)</div>
+      <div class="st1"><b>22:00–00:30</b>แบงค์โพสต์ «แพลน modify» ของพรุ่งนี้ (ข้อความ + กระดานคะแนน) · ${pat.board_posts} โพสต์ในไฟล์</div></div></section>
+    </div>`;
+  el.innerHTML = html + hist;
+}
+let curView = ["pack", "morning", "score"].includes(params.get("view")) ? params.get("view") : "pack";
+function setView(v) {
+  curView = v;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.v === v));
+  ["pack", "morning", "score"].forEach(k => $("v-" + k).hidden = k !== v);
+  if (v === "morning") renderMorning(); if (v === "score") renderScore(); if (v === "pack") { render(); }
+  autoscrollInit(); const bar = $("tabmeta");
+  bar.textContent = T ? `LINE ${T.coverage.chat_from.slice(5, 10).replace("-", "/")}–${T.coverage.chat_to.slice(5, 10).replace("-", "/")} (ขาด 3–9 พ.ย.)` : "";
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { setView(t.dataset.v); }));
+if (params.get("rotate") === "1") { const order = ["pack", "morning", "score"]; setInterval(() => setView(order[(order.indexOf(curView) + 1) % 3]), 45000); }
+setView(curView);
+</script>
+</body>
+</html>
