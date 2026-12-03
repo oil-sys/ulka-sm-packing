@@ -277,6 +277,69 @@
     .vhead .vt { font-size: 19px; } .vhead .vr { margin-left: 0; text-align: left; width: 100%; }
     .vscroll { overflow: visible; } .view { flex: none; }
   }
+
+  /* ===== v4: score status board (no scroll) + morning emoji/sorting ===== */
+  .subtabs { display: flex; gap: 8px; margin-left: auto; }
+  .stab { font-size: 15px; padding: 4px 14px; color: var(--dim); background: rgba(var(--rgb),.05); border: 1px solid rgba(var(--rgb),.3); cursor: pointer; user-select: none; white-space: nowrap; }
+  .stab.on { color: var(--bg); background: var(--acc); border-color: var(--acc); font-weight: 600; }
+  #vs-score { overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
+  .pgrid6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 10px; align-items: stretch; flex: 1; min-height: 0; }
+  .pgrid6 .pc { min-height: 0; overflow: hidden; }
+  .pgrid6 .ph { padding: 8px 12px; gap: 8px; }
+  .pgrid6 .av { width: 34px; height: 34px; font-size: 17px; }
+  .pgrid6 .pn { font-size: 21px; } .pgrid6 .pr { font-size: 12px; margin-top: 1px; }
+  .pgrid6 .pc .sc { text-align: right; } .pgrid6 .pc .sc b { font-size: 26px; } .pgrid6 .pc .sc small { display: block; font-size: 11px; font-family: var(--thai); color: var(--amber); }
+  .stbar { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-bottom: 1px solid rgba(var(--rgb),.2); }
+  .stbar .sti { font-size: 22px; } .stbar b { display: block; font-size: 17px; line-height: 1.1; } .stbar small { display: block; font-size: 12px; color: var(--dim); line-height: 1.25; }
+  .st-ok .stbar { background: rgba(61,255,168,.12); color: var(--ok); } .st-work .stbar { background: rgba(var(--rgb),.10); color: var(--acc); }
+  .st-wait .stbar { background: rgba(255,204,102,.12); color: var(--amber); } .st-off .stbar { background: rgba(127,140,160,.12); color: #9fb0c0; }
+  .st-ok { border-color: rgba(61,255,168,.5); } .st-wait { border-color: rgba(255,204,102,.5); }
+  .pgrid6 .pb { padding: 6px 10px 8px; gap: 4px; overflow: hidden; flex: 1; min-height: 0; }
+  .pl { font-size: 13px; letter-spacing: .02em; font-family: var(--thai); color: var(--text); padding: 2px 2px 0; } .pl .dim { color: var(--dim); font-size: 11px; }
+  .ob { border: 1px solid rgba(61,255,168,.35); background: rgba(61,255,168,.05); padding: 5px 8px 6px; display: flex; flex-direction: column; gap: 3px; }
+  .od { font-size: 13px; font-weight: 500; } .od.ok { color: var(--ok); } .od.wait { color: var(--amber); } .od.prev { color: var(--dim); border-top: 1px dashed rgba(var(--rgb),.25); padding-top: 3px; }
+  .od .late { color: var(--bg); background: var(--amber); padding: 0 6px; font-size: 11px; font-weight: 600; }
+  .olab { font-size: 12px; color: var(--ok); } .olab.nf { color: var(--amber); }
+  .oi { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 2px 6px; background: rgba(var(--rgb),.07); border: 1px solid rgba(var(--rgb),.25); }
+  .oi .m { font-family: var(--mono); font-weight: 700; font-size: 15px; } .oi .q { font-family: var(--digit); font-weight: 800; color: var(--amber); font-size: 15px; } .oi .sm { font-family: var(--mono); font-size: 11.5px; color: var(--acc); }
+  .onf { font-size: 12px; color: var(--dim); line-height: 1.35; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .c { font-family: var(--mono); font-size: 13px; font-weight: 600; padding: 1px 7px; border: 1px solid currentColor; white-space: nowrap; }
+  .c i { font-style: normal; font-family: var(--thai); font-weight: 400; font-size: 11px; margin-left: 5px; }
+  .c.nw { color: #8db4ff; background: rgba(80,140,255,.08); } .c.od { color: var(--red); background: rgba(255,93,115,.07); } .c.od.hi { background: rgba(255,93,115,.2); }
+  .c.nf { color: var(--amber); background: rgba(255,204,102,.07); }
+  .pgrid6 .task { font-size: 12px; padding: 1px 6px; }
+  .warn.tiny { font-size: 12.5px; padding: 5px 12px; line-height: 1.4; }
+  table.h.compact { min-width: 0; font-size: 14px; } table.h.compact th, table.h.compact td { padding: 2.5px 10px; } table.h.compact th { font-size: 14px; position: static; }
+  .hist .covbox { padding: 6px 18px; font-size: 13px; line-height: 1.45; }
+  .msec { font-size: 18px; padding: 2px 4px 6px; } .msec b { font-weight: 600; } .msec span { color: var(--dim); font-size: 14px; margin-left: 8px; }
+  .mch .em { font-size: 24px; line-height: 1; }
+  .mch .h { gap: 6px 10px; }
+  .mch .cn { font-size: 22px; }
+  .mgrid.mq { grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); }
+  .mch.nohas { opacity: .8; border-color: rgba(var(--rgb),.22); box-shadow: none; }
+  .mch.nohas .h { border-bottom: 0; padding: 6px 14px; } .mch.nohas .no { font-size: 18px; width: 26px; color: var(--dim); } .mch.nohas .nm { font-size: 16px; font-weight: 500; color: var(--dim); } .mch.nohas .em { font-size: 19px; filter: grayscale(.4); }
+  .mch.nohas .none { padding: 0 14px 8px 52px; font-size: 14px; }
+  @media (max-width: 1500px) { .pgrid6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } #vs-score { overflow: auto; } }
+  @media (max-width: 900px) { .pgrid6 { grid-template-columns: 1fr; } .subtabs { margin-left: 0; flex-wrap: wrap; } }
+
+  /* bigger type for the 6-card status board (1920x1080 has room) */
+  .pgrid6 .pn { font-size: 24px; } .pgrid6 .pr { font-size: 13px; } .pgrid6 .pc .sc b { font-size: 30px; } .pgrid6 .pc .sc small { font-size: 12px; }
+  .stbar b { font-size: 20px; } .stbar small { font-size: 13.5px; } .stbar .sti { font-size: 26px; } .stbar { padding: 8px 12px; }
+  .pgrid6 .pb { gap: 6px; padding: 8px 10px 10px; } .pl { font-size: 15px; } .pl .dim { font-size: 13px; }
+  .ob { padding: 7px 9px 8px; gap: 5px; } .od { font-size: 15px; } .olab { font-size: 14px; } .onf { font-size: 14px; }
+  .oi .m { font-size: 18px; } .oi .q { font-size: 18px; } .oi .sm { font-size: 13px; } .oi { padding: 3px 8px; }
+  .c { font-size: 15px; padding: 2px 8px; } .c i { font-size: 12px; } .pgrid6 .task { font-size: 14px; padding: 2px 8px; }
+  .od .late { font-size: 12px; }
+
+  .pgrid6.tight .pn { font-size: 22px; } .pgrid6.tight .pc .sc b { font-size: 27px; }
+  .pgrid6.tight .stbar { padding: 5px 12px; } .pgrid6.tight .stbar b { font-size: 18px; } .pgrid6.tight .stbar small { font-size: 12.5px; } .pgrid6.tight .stbar .sti { font-size: 22px; }
+  .pgrid6.tight .pb { gap: 3px; padding: 5px 9px 6px; } .pgrid6.tight .pl { font-size: 13.5px; } .pgrid6.tight .pl .dim { font-size: 12px; }
+  .pgrid6.tight .ob { padding: 4px 8px 5px; gap: 2px; } .pgrid6.tight .od { font-size: 13.5px; } .pgrid6.tight .olab, .pgrid6.tight .onf { font-size: 12.5px; }
+  .pgrid6.tight .oi .m, .pgrid6.tight .oi .q { font-size: 15px; } .pgrid6.tight .oi .sm { font-size: 12px; } .pgrid6.tight .oi { padding: 2px 7px; }
+  .pgrid6.tight .c { font-size: 13px; padding: 0 6px; } .pgrid6.tight .c i { font-size: 11px; } .pgrid6.tight .task { font-size: 13px; padding: 1px 7px; }
+  .pgrid6.tighter .c { font-size: 12.5px; padding: 0 6px; } .pgrid6.tighter .pb { gap: 3px; } .pgrid6.tighter .oi .sm { font-size: 11px; } .pgrid6.tighter .task { font-size: 12px; }
+  .od.prev { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
 </style>
 </head>
 <body>
@@ -542,7 +605,7 @@ let asTimers = [];
 function autoscrollInit() {
   asTimers.forEach(clearInterval); asTimers = [];
   if (params.get("noscroll") === "1") return;
-  ["vs-morning", "vs-score"].forEach(id => { const el = $(id); if (!el || !el.offsetParent) return;
+  ["vs-morning"].forEach(id => { const el = $(id); if (!el || !el.offsetParent) return;
     if (el.scrollHeight <= el.clientHeight + 4) { el.classList.remove("scroll"); return; }
     el.classList.add("scroll"); let dir = 1, hold = 0, paused = false;
     el.addEventListener("touchstart", () => paused = true, { passive: true }); el.addEventListener("mouseenter", () => paused = true); el.addEventListener("mouseleave", () => paused = false);
@@ -562,79 +625,119 @@ const fdt = iso => { const m = iso.match(/(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)
 const fnum = v => (typeof v === "number") ? v.toFixed(2) : v;
 const scCls = v => v >= 12 ? "ok" : v > 0 ? "mid" : "zero";
 
+const chEmoji = n => /shopee/i.test(n) ? "🛒" : /lazada/i.test(n) ? "🛍️" : /tiktok/i.test(n) ? "🎵" : /ไปรษณีย์/.test(n) ? "📮" : /lalamove/i.test(n) ? "🛵" : /ติดตั้ง/.test(n) ? "🔧" : /thaimart/i.test(n) ? "🏬" : /flash/i.test(n) ? "⚡" : "📦";
+const itEmoji = n => /กาแฟ|coffee/i.test(n) ? "☕ " : /tea|ชา/i.test(n) ? "🍵 " : /ผงล้าง/.test(n) ? "🧴 " : /soda/i.test(n) ? "🥤 " : "📦 ";
 function renderMorning() {
   const el = $("v-morning"); if (!T) { el.innerHTML = '<div class="empty">ไม่มีข้อมูล LINE</div>'; return; }
-  const M = T.morning, ch = M.channels, withItems = ch.filter(c => !c.empty);
+  const M = T.morning, ch = M.channels, withItems = ch.filter(c => !c.empty), empties = ch.filter(c => c.empty);
   const nLines = withItems.reduce((a, c) => a + c.items.length, 0);
   const b = bkk(nowMs()); const left15 = 15 * 3600 - b.sec;
-  let html = `<div class="panel vhead"><span class="corner c1"></span><span class="corner c2"></span>
-    <div><div class="vt">🌅 ออเดอร์ที่ต้องจัดส่งภายในวันนี้</div><div class="vs">ลิสต์ตอนเช้าของ ${esc(M.poster)} ในกลุ่ม LINE «SM ทีมสต็อคและโมดิฟาย» · จัดตามช่องทางเดิมของโพสต์</div></div>
-    <div class="vr">โพสต์ <b>${fdt(M.post_time)} น.</b> (ฉบับแก้ไข${M.earlier_post.length ? " · ฉบับแรก " + fdt(M.earlier_post[0]).split(" ").slice(-1) : ""})<br>มีของ <b>${withItems.length}</b> จาก ${ch.length} ช่องทาง · <b>${nLines}</b> รายการ</div></div>
-    <div class="warn">ℹ️ ${esc(M.note)} · รายการเป็น «รุ่น + จำนวน» ตามที่แมนโพสต์ ไม่มีเลขออเดอร์/แทร็กกิ้ง (ดูเลขออเดอร์ในแท็บ «ออเดอร์ที่ต้องแพ็ค»)</div>
-    <div class="vscroll" id="vs-morning"><div class="mgrid">`;
-  ch.forEach(c => {
+  const card = c => {
     const has = !c.empty; const nm = c.name.replace(/\s*,\s*$/, ""); const m = nm.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
     let badge = "";
     if (c.note) { const t = left15 > 0 && b.dow !== 0 ? `${Math.floor(left15 / 3600)} ชม. ${pad(Math.floor(left15 % 3600 / 60))} น.` : ""; badge = `<span class="badge2">⏰ ${esc(c.note.replace(/น\.?$/, "น."))}${t ? " · อีก " + t : ""}</span>`; }
-    html += `<section class="panel mch ${has ? "has" : "nohas"}"><span class="corner c1"></span><span class="corner c2"></span>
-      <div class="h"><span class="no">${c.no}</span><div class="nm">${esc(m ? m[1] : nm)}${m ? `<small>${esc(m[2])}</small>` : ""}</div>${has ? `<span class="cn">${c.items.length}</span>` : ""}${badge}</div>
-      ${has ? `<div class="its">${c.items.map(i => `<div class="mi"><span class="t">${esc(i.name)}</span><span class="q">${esc(i.qty ? (/ออเดอร์/.test(i.qty) ? i.qty : "×" + i.qty) : "")}</span></div>`).join("")}</div>`
-            : `<div class="none">${esc(c.empty_text || "ไม่มีออเดอร์")}</div>`}</section>`;
-  });
-  html += `</div></div>`; el.innerHTML = html;
+    return `<section class="panel mch ${has ? "has" : "nohas"}"><span class="corner c1"></span><span class="corner c2"></span>
+      <div class="h"><span class="em">${chEmoji(c.name)}</span><span class="no" title="ลำดับช่องทางในโพสต์ของพี่แมน">${c.no}</span><div class="nm">${esc(m ? m[1] : nm)}${m ? `<small>${esc(m[2])}</small>` : ""}</div>${has ? `<span class="cn">✅ ${c.items.length}</span>` : ""}${badge}</div>
+      ${has ? `<div class="its">${c.items.map(i => `<div class="mi"><span class="t">${itEmoji(i.name)}${esc(i.name)}</span><span class="q">${esc(i.qty ? (/ออเดอร์/.test(i.qty) ? i.qty : "×" + i.qty) : "")}</span></div>`).join("")}</div>`
+            : `<div class="none">💤 ${esc(c.empty_text || "ไม่มีออเดอร์")}</div>`}</section>`;
+  };
+  el.innerHTML = `<div class="panel vhead"><span class="corner c1"></span><span class="corner c2"></span>
+    <div><div class="vt">🌅 ออเดอร์ที่ต้องจัดส่งภายในวันนี้</div><div class="vs">📮 ที่มาของข้อมูล: <b style="color:var(--text);font-weight:500">โพสต์ของ${esc(M.poster)} ${fdt(M.post_time)} น.</b> ในกลุ่ม LINE «SM ทีมสต็อคและโมดิฟาย»${M.earlier_post.length ? " (ฉบับแก้ไข · ฉบับแรก " + fdt(M.earlier_post[0]).split(" ").slice(-1) + ")" : ""}</div></div>
+    <div class="vr">มีออเดอร์ <b>${withItems.length}</b> จาก ${ch.length} ช่องทาง · <b>${nLines}</b> รายการ · ว่าง ${empties.length} ช่องทาง</div></div>
+    <div class="warn">ℹ️ ${esc(M.note)} · เรียงช่องทางที่มีออเดอร์ขึ้นก่อน ช่องทางว่างอยู่ท้าย (เลขหน้าการ์ด = ลำดับในโพสต์เดิม) · รายการเป็น «รุ่น + จำนวน» ตามที่แมนโพสต์ ไม่มีเลขออเดอร์/แทร็กกิ้ง (ดูในแท็บ «ออเดอร์ที่ต้องแพ็ค»)</div>
+    <div class="vscroll" id="vs-morning">
+      <div class="msec"><b>✅ มีออเดอร์ที่ต้องส่ง</b> <span>${withItems.length} ช่องทาง</span></div>
+      <div class="mgrid">${withItems.map(card).join("")}</div>
+      <div class="msec" style="margin-top:12px"><b>💤 ยังไม่มีออเดอร์</b> <span>${empties.length} ช่องทาง</span></div>
+      <div class="mgrid mq">${empties.map(card).join("")}</div>
+    </div>`;
 }
-function personCard(p) {
-  const sc = p.score, cls = typeof sc === "number" ? scCls(sc) : "zero";
+const scoreSub = { v: ["now", "hist", "pat"].includes(params.get("sub")) ? params.get("sub") : "now" };
+const fmtSm = a => a.join(" · ");
+function outItems(list) { return list.map(i => `<div class="oi"><span class="m">${esc(i.model)}</span><span class="q">× ${i.qty}</span>${i.sm && i.sm.length ? `<span class="sm">SM ${fmtSm(i.sm)}</span>` : ""}</div>`).join(""); }
+function outputBlock(p, today, O) {
+  const R = (O.reports[p.name] || {}), dates = Object.keys(R).filter(d => d <= today).sort(), last = dates[dates.length - 1];
+  const tdy = R[today], isPack = p.role === "แพ็ค";
+  const hhmm = ts => ts.slice(8, 10) * 1 + "/" + ts.slice(5, 7) * 1 + " " + ts.slice(11, 16);
+  let h = `<div class="ob"><div class="pl">✅ OUTPUT ที่รายงานจริง <span class="dim">(โพสต์ในไลน์)</span></div>`;
+  if (tdy) h += `<div class="od ok">วันนี้ ${fdate(today)} · รายงานแล้ว ${hhmm(tdy.posted)} น.</div>` + (tdy.finished.length ? outItems(tdy.finished) : "") + (tdy.not_finished.length ? `<div class="onf">ยังไม่เสร็จ: ${tdy.not_finished.map(i => esc(i.model) + " ×" + i.qty).join(", ")}</div>` : "");
+  else h += `<div class="od wait">วันนี้ ${fdate(today)} · ยังไม่มีรายงาน</div>`;
+  if (last && last !== today) {
+    const d = R[last], late = d.posted.slice(0, 10) > last;
+    h += `<div class="od prev">ล่าสุด ${fdate(last)} · โพสต์ ${hhmm(d.posted)} น.${late ? '<span class="late">รายงานช้า</span>' : ""}</div>`;
+    h += (d.finished.length ? `<div class="olab">✅ เสร็จ</div>${outItems(d.finished)}` : `<div class="onf">ไม่มีรายการเสร็จ</div>`);
+    if (d.not_finished.length) h += `<div class="olab nf">⏳ ยังไม่เสร็จ</div><div class="chips">${d.not_finished.map(i => `<span class="c nf">${esc(i.model)} ×${i.qty}</span>`).join("")}</div>`;
+    if (d.notes.length) h += `<div class="onf">📝 ${d.notes.map(esc).join(" · ")}</div>`;
+  } else if (!last) h += `<div class="onf">ไม่พบรายงานในข้อมูลที่มี</div>`;
+  return h + `</div>`;
+}
+function statusOf(p, today, O, B) {
+  if (p.name === "Dear") return { cls: "off", icon: "🏖️", t: "ลา/ไม่อยู่", s: "ไม่มีการ์ดบนกระดาน 1–3 ธ.ค." };
+  const tdy = (O.reports[p.name] || {})[today]; const b = bkk(nowMs()), mins = b.h * 60 + b.m;
+  if (tdy) return { cls: "ok", icon: "✅", t: "รายงานผลแล้ว", s: `วันนี้ ${tdy.finished.length} รายการเสร็จ` };
+  if (today !== b.date.toISOString().slice(0, 10)) return { cls: "wait", icon: "⏳", t: "ไม่พบรายงาน", s: "ของวันที่ในกระดาน" };
+  return mins < 17 * 60 + 30 ? { cls: "work", icon: "🔧", t: p.role === "แพ็ค" ? "กำลังแพ็ค" : "กำลังทำงาน", s: "ยังไม่ถึงเวลารายงานเย็น (~17:30–22:00)" }
+                              : { cls: "wait", icon: "⏳", t: "ยังไม่รายงาน", s: "เลยเวลารายงานเย็นแล้ว" };
+}
+function personCard(p, today, O, B) {
+  const st = statusOf(p, today, O, B), sc = p.score, cls = typeof sc === "number" ? scCls(sc) : "zero", isPack = p.role === "แพ็ค", absent = p.name === "Dear";
   const pct = typeof sc === "number" ? Math.min(100, sc / 12 * 100) : 0;
-  const isPack = p.role === "แพ็ค";
-  const newRows = p.new.map(n => `<div class="w new"><span class="m">${esc(n.model)}</span><span class="tg n">NEW WORK</span><span class="q">× ${n.qty}</span></div>`).join("");
-  const oldRows = p.old.map(o => `<div class="w old"><span class="m">${esc(o.model)}</span><span class="tg o">OLD WORK</span><span class="tg d ${o.days >= 4 ? "hi" : ""}">ค้าง ${o.days} วัน</span><span class="q">× ${o.qty}</span></div>`).join("");
+  const newQ = p.new.reduce((a, n) => a + n.qty, 0);
+  const newChips = p.new.map(n => `<span class="c nw">${esc(n.model)} ×${n.qty}</span>`).join("");
+  const oldChips = p.old.map(o => `<span class="c od ${o.days >= 4 ? "hi" : ""}">${esc(o.model)} ×${o.qty}<i>ค้าง ${o.days} ว.</i></span>`).join("");
   const tasks = p.tasks.map(t => `<div class="task">📌 ${esc(t)}</div>`).join("");
   const duties = p.duties.map(t => `<div class="task">📦 ${esc(t)}</div>`).join("");
-  const newQ = p.new.reduce((a, n) => a + n.qty, 0);
-  return `<section class="panel pc s-${cls}"><span class="corner c1"></span><span class="corner c2"></span>
-    <div class="ph"><span class="av">${isPack ? "📦" : "👤"}</span><div><div class="pn">${esc(p.name)}</div><span class="pr">${esc(p.role)}</span></div>
-      <div class="sc"><b>${typeof sc === "number" ? sc.toFixed(2) : "—"}</b><small>/ 12 PT</small></div></div>
+  const plan = absent ? `<div class="task">ไม่มีงานแพลนของ Dear บนกระดาน 1–3 ธ.ค.</div>`
+    : isPack ? `<div class="pl">📦 PACKING WORK · หน้าที่ประจำวัน (ไม่มีคะแนน)</div>${duties}`
+    : `<div class="pl">📋 แพลนที่ได้รับ (คะแนนแพลน ${typeof sc === "number" ? sc.toFixed(2) : "—"}/12)<br><span class="dim">งานใหม่ ${newQ} เครื่อง · งานค้าง ${p.old_total} เครื่อง</span></div>
+       <div class="chips">${newChips}</div>${tasks}${oldChips ? `<div class="pl" style="color:var(--red)">⚠ งานค้าง (ไม่ได้คะแนนเพิ่ม)</div><div class="chips">${oldChips}</div>` : ""}`;
+  return `<section class="panel pc st-${st.cls} s-${cls}${absent ? " absent" : ""}"><span class="corner c1"></span><span class="corner c2"></span>
+    <div class="ph"><span class="av">${isPack ? "📦" : absent ? "🏖️" : "👤"}</span><div class="pnn"><div class="pn">${esc(p.name)}</div><span class="pr">${esc(p.role)}</span></div>
+      <div class="sc" title="คะแนนแพลน = คะแนนของงานที่แบงค์มอบหมายคืนก่อน ไม่ใช่ผลงานจริง"><small>คะแนนแพลน</small><b>${typeof sc === "number" && !absent && !isPack ? sc.toFixed(2) : "—"}</b></div></div>
+    <div class="stbar"><span class="sti">${st.icon}</span><div><b>${st.t}</b><small>${st.s}</small></div></div>
     <div class="pbar"><i style="width:${pct}%"></i></div>
-    <div class="pb">
-      ${isPack ? `<div class="pl">PACKING WORK · หน้าที่ประจำวัน</div>${duties}` : `<div class="pl">งานที่ได้รับมอบหมาย</div>${newRows}${tasks}${oldRows ? `<div class="pl" style="color:var(--red)">⚠ งานค้าง (ไม่ได้คะแนนเพิ่มในยอดรายวัน)</div>${oldRows}` : ""}`}
-    </div>
-    <div class="pfoot"><span>${isPack ? "ไม่มีคะแนน (บทบาทแพ็ค)" : `งานใหม่ ${newQ} เครื่อง · งานค้าง ${p.old_total} เครื่อง`}</span><span>${esc(p.board_label)}</span></div></section>`;
+    <div class="pb">${absent ? "" : outputBlock(p, today, O)}${plan}</div></section>`;
 }
 function renderScore() {
   const el = $("v-score"); if (!T) { el.innerHTML = '<div class="empty">ไม่มีข้อมูล LINE</div>'; return; }
-  const B = T.board, P = T.people, cov = T.coverage, pat = T.pattern;
+  const B = T.board, P = T.people, cov = T.coverage, pat = T.pattern, O = T.output;
   const order = ["นักรบ", "อามิน", "A", "Htet", "แมน"]; const people = order.map(n => B.people.find(p => p.name === n)).filter(Boolean);
-  let html = `<div class="panel vhead"><span class="corner c1"></span><span class="corner c2"></span>
-    <div><div class="vt">🏆 ${esc(B.title)}</div><div class="vs">กระดานคะแนนโมดิฟาย · เป้า ${B.target} pt ต่อคนต่อวัน · โพสต์โดย ${esc(B.poster)} เวลา <b style="color:var(--text);font-weight:500">${fdt(B.posted)} น.</b></div></div>
-    <div class="vr">คะแนนอ่านจากภาพกระดานที่แบงค์โพสต์ (ตรวจด้วยตาแล้ว)<br>งานใหม่/งานค้างอ่านจากข้อความแผน modify ของแบงค์</div></div>
-    <div class="warn">⚠️ คะแนนบนกระดาน = <b>คะแนนของงานที่ได้รับมอบหมาย (แผนของวันนั้น ซึ่งแบงค์โพสต์คืนก่อน)</b> ไม่ใช่ผลงานที่ทำเสร็จสิ้นวัน · งานค้าง (OLD WORK) ไม่ได้คะแนนเพิ่มในยอดรายวัน · แบงค์ไม่เคยโพสต์ยอดรายเดือน
-      · Dear ไม่มีการ์ดบนกระดาน 1–3 ธ.ค. · Htet/แมน ไม่มีรูปการ์ดละเอียดวันนี้ (ใช้ข้อความแผน) · ฉบับแรก 00:08 (นักรบ/อามิน 9.96, Htet 4.42) ถูกลบ ใช้ฉบับ 00:11</div>
-    <div class="vscroll" id="vs-score">
-    <div class="pgrid">${people.map(personCard).join("")}<section class="panel pc absent"><div class="ph"><span class="av">👤</span><div><div class="pn">Dear</div><span class="pr">โมดิฟาย</span></div><div class="sc"><b>—</b><small>/ 12 PT</small></div></div><div class="pb"><div class="task">ไม่มีการ์ดของ Dear บนกระดาน 1–3 ธ.ค. (ภาพไม่แสดงการ์ด จึงไม่ใส่ตัวเลข)</div></div></section></div>`;
-  // history
-  const days = T.daily.slice().reverse();
-  const cell = (d, p) => { const v = d.scores[p]; if (v === null) return `<td class="v c-na" title="อ่านจากภาพไม่ได้ (การ์ดถูกตัดขอบภาพ)">ไม่ชัด</td>`; if (v === "absent") return `<td class="v c-na" title="ไม่มีการ์ดของคนนี้บนกระดานวันนั้น">—</td>`;
-    return `<td class="v c-${scCls(v)}">${v.toFixed(2)}${d.clip.includes(p) ? '<sup title="ตัวเลขถูกตัดขอบภาพบางส่วน">*</sup>' : ""}</td>`; };
-  const hist = `<section class="panel" style="margin-top:12px"><span class="corner c1"></span><span class="corner c2"></span>
-    <div class="vhead" style="padding-bottom:4px"><div><div class="vt" style="font-size:20px">📅 คะแนนบนกระดานรายวัน ${fdate(T.daily[0].date)} – ${fdate(T.daily[T.daily.length - 1].date)}</div>
-      <div class="vs">แถว = วันที่บนหัวภาพ (โพสต์คืนก่อนหน้า) · สีเขียว ≥12 · เหลือง 0–12 · เทา 0 · «ไม่ชัด» = อ่านจากภาพไม่ได้ ปล่อยว่าง · «—» = ไม่มีการ์ดบนกระดาน</div></div></div>
-    <div class="tblw"><table class="h"><thead><tr><th>วันที่</th>${P.map(p => `<th>${esc(p)}</th>`).join("")}</tr></thead><tbody>
-    ${days.map(d => `<tr><td>${fdate(d.date)} <span class="c-na" style="font-size:12px">โพสต์ ${d.posted.slice(5, 10).replace("-", "/")} ${d.posted.slice(11)}</span></td>${P.map(p => cell(d, p)).join("")}</tr>`).join("")}
-    <tr class="sum"><td>Σ ผลรวมคะแนนบนกระดานรายวัน (เฉพาะวันที่อ่านได้)</td>${P.map(p => `<td class="v">${T.sums[p].sum.toFixed(2)}</td>`).join("")}</tr>
+  people.push({ name: "Dear", role: "โมดิฟาย", score: null, new: [], old: [], tasks: [], duties: [], old_total: 0 });
+  const sub = scoreSub.v;
+  const head = `<div class="panel vhead"><span class="corner c1"></span><span class="corner c2"></span>
+    <div><div class="vt">🏆 กระดานสถานะทีมโมดิฟาย · ${esc(B.title.replace("สรุปงานประจำวันที่ ", ""))}</div>
+      <div class="vs">คะแนน = <b style="color:var(--amber);font-weight:500">คะแนนแพลน</b> (งานที่แบงค์มอบหมายคืนก่อน · โพสต์ ${fdt(B.posted)} น.) ไม่ใช่ผลงานจริง · <b style="color:var(--ok);font-weight:500">OUTPUT</b> = ที่แต่ละคนโพสต์รายงานเสร็จในไลน์ (Finish / เลข SM) · ยังไม่ได้เทียบกับระบบ SM</div></div>
+    <div class="subtabs"><span class="stab ${sub === "now" ? "on" : ""}" data-s="now">👥 สถานะรายคน</span><span class="stab ${sub === "hist" ? "on" : ""}" data-s="hist">📅 คะแนนแพลนรายวัน</span><span class="stab ${sub === "pat" ? "on" : ""}" data-s="pat">🧭 จังหวะงาน</span></div></div>`;
+  let body = "";
+  if (sub === "now") {
+    body = `<div class="pgrid6">${people.map(p => personCard(p, B.work_date, O, B)).join("")}</div>
+      <div class="warn tiny">ℹ️ OUTPUT: ${esc(O.source)} · ข้อมูลไลน์ถึง ${fdt(O.group_last_post.replace(" ", "T"))} น. (ชีตอ่านถึง ${O.sheet_read_to.slice(11)} น.) · ยังไม่มีสูตรแปลงรุ่น/จำนวนเป็นคะแนนจริง จึงไม่คำนวณคะแนนจาก OUTPUT · ฉบับแรกของกระดาน 00:08 ถูกลบ ใช้ฉบับ 00:11</div>`;
+  } else if (sub === "hist") {
+    const days = T.daily.slice().reverse();
+    const cell = (d, p) => { const v = d.scores[p]; if (v === null) return `<td class="v c-na" title="อ่านจากภาพไม่ได้ (การ์ดถูกตัดขอบภาพ)">ไม่ชัด</td>`; if (v === "absent") return `<td class="v c-na" title="ไม่มีการ์ดของคนนี้บนกระดานวันนั้น">—</td>`;
+      return `<td class="v c-${scCls(v)}">${v.toFixed(2)}${d.clip.includes(p) ? '<sup title="ตัวเลขถูกตัดขอบภาพบางส่วน">*</sup>' : ""}</td>`; };
+    body = `<section class="panel hist"><span class="corner c1"></span><span class="corner c2"></span>
+    <div class="vhead" style="padding:8px 18px 2px"><div><div class="vt" style="font-size:20px">📅 คะแนนแพลนบนกระดานรายวัน ${fdate(T.daily[0].date)} – ${fdate(T.daily[T.daily.length - 1].date)}</div>
+      <div class="vs">แถว = วันที่บนหัวภาพ (โพสต์คืนก่อนหน้า) · เขียว ≥12 · เหลือง 0–12 · เทา 0 · «ไม่ชัด» = อ่านจากภาพไม่ได้ · «—» = ไม่มีการ์ด · <b style="color:var(--amber);font-weight:500">เป็นคะแนนแพลน ไม่ใช่ผลงานที่ทำเสร็จ</b></div></div></div>
+    <div class="tblw"><table class="h compact"><thead><tr><th>วันที่</th>${P.map(p => `<th>${esc(p)}</th>`).join("")}</tr></thead><tbody>
+    ${days.map(d => `<tr><td>${fdate(d.date)} <span class="c-na" style="font-size:11px">โพสต์ ${d.posted.slice(5, 10).replace("-", "/")} ${d.posted.slice(11)}</span></td>${P.map(p => cell(d, p)).join("")}</tr>`).join("")}
+    <tr class="sum"><td>Σ ผลรวมคะแนนแพลนรายวัน (เฉพาะวันที่อ่านได้)</td>${P.map(p => `<td class="v">${T.sums[p].sum.toFixed(2)}</td>`).join("")}</tr>
     <tr class="sub"><td>จำนวนวันที่อ่านได้</td>${P.map(p => `<td>${T.sums[p].n_read} / ${T.daily.length}</td>`).join("")}</tr>
-    <tr class="sub"><td>วันที่อ่านไม่ได้ / ไม่มีการ์ด</td>${P.map(p => { const s = T.sums[p]; const t = [s.missing_unreadable.length ? `ไม่ชัด ${s.missing_unreadable.map(x => +x.slice(8)).join(",")}` : "", s.absent.length ? `ไม่มีการ์ด ${s.absent.map(x => +x.slice(8)).join(",")}` : ""].filter(Boolean).join(" · "); return `<td style="white-space:normal;font-size:12px">${t || "—"}</td>`; }).join("")}</tr>
     </tbody></table></div>
-    <div class="covbox"><b>วิธีอ่านผลรวม:</b> Σ คือการบวกคะแนนที่แสดงบนกระดานรายวันเท่าที่อ่านได้ <b>ไม่ใช่ «คะแนนรายเดือนของแบงค์»</b> (ไม่มีการโพสต์ยอดเดือนต่อคน) และไม่ใช่ผลงานที่ทำเสร็จ · แมน (แพ็ค) ขึ้น 0.00 ทุกวัน = ไม่ได้ให้คะแนนโมดิฟาย · * ตัวเลขถูกตัดขอบภาพบางส่วนแต่ยังอ่านได้<br>
-    <b>ช่วงข้อมูล:</b> แชท ${fdt(cov.chat_from.replace(" ", "T"))} – ${fdt(cov.chat_to.replace(" ", "T"))} · <b>ขาด ${esc(cov.gap)}</b> · ไม่มีกระดานวันที่ 10 (โพสต์คืน 9 พ.ย. นอกช่วงไฟล์), 15, 22, 29 พ.ย. (อาทิตย์)</div></section>
-    <section class="panel" style="margin-top:12px"><span class="corner c1"></span><span class="corner c2"></span>
+    <div class="covbox"><b>วิธีอ่านผลรวม:</b> Σ คือการบวกคะแนนแพลนรายวันเท่าที่อ่านได้ <b>ไม่ใช่ «คะแนนรายเดือนของแบงค์»</b> และไม่ใช่ผลงานที่ทำเสร็จ · แมน (แพ็ค) 0.00 = ไม่ได้ให้คะแนนโมดิฟาย · * ตัวเลขถูกตัดขอบภาพบางส่วน · <b>ช่วงข้อมูล:</b> ${fdt(cov.chat_from.replace(" ", "T"))} – ${fdt(cov.chat_to.replace(" ", "T"))} · <b>ขาด ${esc(cov.gap)}</b></div></section>`;
+  } else {
+    body = `<section class="panel"><span class="corner c1"></span><span class="corner c2"></span>
     <div class="vhead" style="padding-bottom:0"><div><div class="vt" style="font-size:20px">🧭 จังหวะงานของกลุ่ม SM (เรียนรู้จากแชท 1 เดือน)</div></div></div>
     <div class="pat"><div class="st1"><b>~08:00</b>พี่แมน (บางวันนักรบ) โพสต์ «ออเดอร์ที่ต้องจัดส่ง» ตามช่องทาง · ค่ากลาง ${esc(pat.morning_median)} น. (${pat.morning_days} วันในไฟล์)</div>
       <div class="st1"><b>ระหว่างวัน</b>งานโมดิฟาย · รูป Before/After · Finish รายเครื่อง · ติดตั้งเช็คก่อน 15:00</div>
       <div class="st1"><b>17:30–18:30</b>แบงค์โพสต์ OT ทีมแพ็คและโมดิฟาย (2–3 ชม.)</div>
-      <div class="st1"><b>22:00–00:30</b>แบงค์โพสต์ «แพลน modify» ของพรุ่งนี้ (ข้อความ + กระดานคะแนน) · ${pat.board_posts} โพสต์ในไฟล์</div></div></section>
-    </div>`;
-  el.innerHTML = html + hist;
+      <div class="st1"><b>17:30–22:00</b>แต่ละคนโพสต์สรุปเสร็จ (Finish / เลข SM) · บางคนโพสต์ช้าข้ามวัน</div>
+      <div class="st1"><b>22:00–00:30</b>แบงค์โพสต์ «แพลน modify» ของพรุ่งนี้ (ข้อความ + กระดานคะแนน) · ${pat.board_posts} โพสต์ในไฟล์</div></div></section>`;
+  }
+  el.innerHTML = head + `<div class="vscroll" id="vs-score">${body}</div>`;
+  const g = el.querySelector(".pgrid6");
+  if (g) { const over = () => g.scrollHeight > g.clientHeight + 5 || [...g.querySelectorAll(".pb")].some(c => c.scrollHeight > c.clientHeight + 2); if (over()) { g.classList.add("tight"); if (over()) g.classList.add("tighter"); } }
+  el.querySelectorAll(".stab").forEach(t => t.addEventListener("click", () => { scoreSub.v = t.dataset.s; renderScore(); }));
 }
 let curView = ["pack", "morning", "score"].includes(params.get("view")) ? params.get("view") : "pack";
 function setView(v) {
