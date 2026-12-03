@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ULKA SM · Packing Board</title>
 <!-- Static page. Data comes from data/data.js (window.SM_DATA), rebuilt by build_data.py.
@@ -151,6 +151,69 @@
     .it .nm { max-width: 150px; }
   }
 
+
+  /* ===== v3: compact KPI + break-time row + bank-queue tickets ===== */
+  header { padding: 10px 26px 8px; min-height: 0; row-gap: 6px; }
+  .breaks { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding-top: 7px; border-top: 1px solid rgba(var(--rgb),.22); flex-wrap: wrap; }
+  .bk-t { font-family: var(--digit); font-size: 12px; letter-spacing: .22em; color: var(--dim); white-space: nowrap; margin-right: 2px; }
+  .bk-g { display: flex; align-items: center; gap: 6px; padding-right: 12px; margin-right: 2px; border-right: 1px solid rgba(var(--rgb),.18); }
+  .bk-g:last-of-type { border-right: 0; }
+  .bk-n { font-size: 17px; font-weight: 600; white-space: nowrap; }
+  .bk-g.break .bk-n { color: var(--ok); } .bk-g.lunch .bk-n { color: var(--orange); }
+  .bk { display: inline-flex; align-items: baseline; gap: 8px; padding: 2px 12px; border: 1px solid currentColor; font-size: 16px; white-space: nowrap; opacity: .7; }
+  .bk b { font-family: var(--digit); font-size: 15px; font-weight: 700; }
+  .bk span { font-family: var(--digit); font-size: 16px; letter-spacing: .03em; color: var(--text); }
+  .bk.break { color: var(--ok); } .bk.lunch { color: var(--orange); }
+  .bk.past { opacity: .3; text-decoration: line-through; text-decoration-color: rgba(255,255,255,.25); }
+  .bk.next { opacity: 1; background: rgba(255,255,255,.06); box-shadow: 0 0 10px currentColor; border-style: dashed; }
+  .bk.now { opacity: 1; background: currentColor; box-shadow: 0 0 16px currentColor; animation: bkpulse 1.4s ease-in-out infinite; }
+  .bk.now b, .bk.now span { color: var(--bg); }
+  @keyframes bkpulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+  .bk-note { margin-left: auto; font-size: 17px; color: var(--text); white-space: nowrap; }
+  .bk-note b { font-family: var(--digit); color: var(--amber); font-weight: 700; }
+  .bk-note.now b { color: var(--ok); }
+  .bk-note em { font-style: normal; color: var(--dim); }
+
+  .kpis { gap: 10px; }
+  .kpi { padding: 5px 16px; gap: 12px; }
+  .kpi .n { font-size: 34px; } .kpi.small .n { font-size: 26px; }
+  .kpi .l { font-size: 17px; line-height: 1.15; } .kpi .s { font-size: 13px; margin-top: 0; }
+  .app { gap: 8px; padding-top: 12px; padding-bottom: 8px; } .view { gap: 8px; }
+  .chip { padding: 2px 16px; font-size: 16px; }
+  .tab { padding: 4px 20px; font-size: 18px; }
+
+  @media (max-width: 1500px) { .bk { font-size: 13px; padding: 1px 8px; gap: 6px; } .bk span { font-size: 13px; } .bk b { font-size: 12px; } .bk-n { font-size: 14px; } .bk-note { font-size: 14px; } .breaks { gap: 6px; } .bk-g { padding-right: 8px; } }
+  @media (max-width: 900px) { .breaks { justify-content: center; } .bk-g { flex-wrap: wrap; justify-content: center; border-right: 0; padding-right: 0; } .bk-note { margin-left: 0; width: 100%; text-align: center; } .bk-t { width: 100%; text-align: center; } }
+  .bh { padding: 6px 16px 5px; }
+  .bh .ttl { font-size: 20px; } .bh .sub { font-size: 13px; margin-top: 0; } .bh .cnt { font-size: 32px; }
+  .list { max-height: none; }
+  .list.q { display: grid; grid-auto-flow: column; grid-auto-columns: 0px; overflow: hidden; align-content: start; }
+  .list.q.manual { overflow-y: auto; }
+  .tk { min-width: 0; min-height: 0; padding: 2px 10px 2px 12px; border-bottom: 1px solid rgba(var(--rgb),.13); border-right: 1px solid rgba(var(--rgb),.10);
+        display: flex; flex-direction: column; justify-content: center; gap: 1px; overflow: hidden; position: relative; }
+  .tk:nth-child(even) { background: rgba(var(--rgb),.03); }
+  .tk.late { box-shadow: inset 4px 0 0 var(--red); background: linear-gradient(90deg, rgba(255,93,115,.12), transparent 45%); }
+  .t1 { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .t1 .tag { font-size: 11px; padding: 0 6px; line-height: 17px; flex: 0 0 auto; }
+  .tk .oid { font-size: 21px; line-height: 1; letter-spacing: .01em; white-space: nowrap; }
+  .tk .oid i { font-style: normal; font-weight: 400; font-size: 14px; color: var(--dim); letter-spacing: 0; margin-right: 1px; }
+  .tk .age { margin-left: auto; text-align: right; line-height: 1; white-space: nowrap; }
+  .tk .age b { display: inline; font-size: 15px; }
+  .t2 { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; }
+  .tk .trk { font-size: 12px; flex: 0 0 auto; letter-spacing: 0; }
+  .tk .trk.none { font-size: 12px; opacity: .85; }
+  .tk .its { display: flex; gap: 4px; min-width: 0; margin-left: auto; flex: 0 0 auto; }
+  .tk.tall .t2 { flex-wrap: wrap; overflow: visible; row-gap: 3px; } .tk.tall .its { margin-left: 0; flex-wrap: wrap; max-width: 100%; }
+  .tk .it { gap: 4px; padding: 0 5px; font-size: 13px; line-height: 17px; min-width: 0; flex: 0 0 auto; align-items: center; }
+  .tk .it .sku { white-space: nowrap; font-size: 13px; }
+  .tk .it .q { font-size: 14px; flex: 0 0 auto; }
+  .tk.big { padding-top: 6px; padding-bottom: 6px; gap: 5px; }
+  .tk.big .oid { font-size: 31px; } .tk.big .oid i { font-size: 16px; } .tk.big .t1 .tag { font-size: 12px; line-height: 19px; }
+  .tk.big .age b { font-size: 18px; } .tk.big .trk { font-size: 13px; }
+  .tk.big .it { font-size: 15px; line-height: 24px; } .tk.big .it .sku { font-size: 15px; } .tk.big .it .q { font-size: 17px; }
+  .tk.nat { padding: 8px 12px; gap: 4px; }
+  @media (max-width: 900px) { .tk .oid { font-size: 22px; } .t2 { flex-wrap: wrap; } .tk .its { margin-left: 0; flex-wrap: wrap; } }
+
   /* ===== tabs / views ===== */
   .tabs { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .tab { font-size: 19px; padding: 9px 22px; color: var(--dim); background: rgba(var(--rgb),.05); border: 1px solid rgba(var(--rgb),.3); cursor: pointer; user-select: none; font-weight: 500; }
@@ -227,6 +290,7 @@
     </div>
     <div class="clockwrap"><div class="clock" id="clock">--:--</div><div class="cdate" id="cdate"></div></div>
     <div class="status" id="statusbox"><span class="dot"></span><div><div class="s1" id="s1">—</div><div class="s2" id="s2"></div></div></div>
+    <div class="breaks" id="breaks"></div>
   </header>
 
   <nav class="tabs" id="tabs">
@@ -326,7 +390,28 @@ function bkk(ms) { const x = new Date(ms + 7 * 3600e3);
 const $ = id => document.getElementById(id);
 const hms = s => `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
 
+
+/* ===== break-time row (from SCHEDULE: kind break / lunch only) ===== */
+let _bkKey = "";
+function tickBreaks(b) {
+  const hol = HOLIDAY_DOW.includes(b.dow), min = b.sec / 60;
+  const items = SCHEDULE.map((p, i) => ({ p, i })).filter(x => x.p.kind === "break" || x.p.kind === "lunch");
+  let nowI = -1, nextI = -1;
+  if (!hol) { items.forEach(x => { if (min >= toMin(x.p.s) && min < toMin(x.p.e)) nowI = x.i; });
+    if (nowI < 0) { const nx = items.find(x => toMin(x.p.s) > min); if (nx) nextI = nx.i; } }
+  const key = `${hol}|${nowI}|${nextI}|${Math.floor(b.sec / 60)}`; if (key === _bkKey) return; _bkKey = key;
+  const groups = []; items.forEach(x => { const gk = x.p.kind + "|" + x.p.name; let g = groups.find(g => g.k === gk); if (!g) groups.push(g = { k: gk, kind: x.p.kind, name: x.p.name, list: [] }); g.list.push(x); });
+  const pill = x => { const cls = x.i === nowI ? "now" : x.i === nextI ? "next" : (!hol && min >= toMin(x.p.e)) ? "past" : "";
+    return `<span class="bk ${x.p.kind} ${cls}"><b>${x.p.set}</b><span>${x.p.s}–${x.p.e}</span></span>`; };
+  let note = "";
+  const dur = m => { const t = Math.max(0, Math.ceil(m)); return t >= 60 ? `${Math.floor(t / 60)} ชม. ${t % 60} น.` : `${t} น.`; };
+  if (nowI >= 0) { const p = SCHEDULE[nowI]; note = `<span class="bk-note now">กำลัง${p.name} ชุด ${p.set} · เหลือ <b>${dur(toMin(p.e) - min)}</b></span>`; }
+  else if (nextI >= 0) { const p = SCHEDULE[nextI]; note = `<span class="bk-note">ถัดไป <em>${p.name} ชุด ${p.set} ${p.s}</em> · อีก <b>${dur(toMin(p.s) - min)}</b></span>`; }
+  else if (!hol) note = `<span class="bk-note"><em>พักครบทุกช่วงของวันนี้แล้ว</em></span>`;
+  $("breaks").innerHTML = `<span class="bk-t">เวลาพัก</span>` + groups.map(g => `<div class="bk-g ${g.kind}"><span class="bk-n">${g.name}</span>${g.list.map(pill).join("")}</div>`).join("") + note;
+}
 function tickClock() {
+  tickBreaks(bkk(nowMs()));
   const b = bkk(nowMs());
   $("clock").innerHTML = `${pad(b.h)}:${pad(b.m)}<span class="sec">:${pad(b.s)}</span>`;
   $("cdate").textContent = `วัน${TH_DAYS[b.dow]}ที่ ${b.date.getUTCDate()} ${TH_MON[b.date.getUTCMonth()]} ${b.date.getUTCFullYear() + 543}`;
@@ -355,32 +440,67 @@ function norm() {
     items: o.items.map(i => ({ sku: i.sku, name: i.name, qty: i.qty })), pay: o.pay_status, status: "ออเดอร์นอก" }));
   return all;
 }
+const chShort = o => o.ch === "shopee" ? `<span class="tag shopee">Shopee</span>` : `<span class="tag out">นอก${o.branch ? "·" + esc(o.branch) : ""}</span>`;
+const oidHtml = id => /^\d{6}[A-Z0-9]{8}$/.test(id) ? `<i>${id.slice(0, 6)}</i>${id.slice(6)}` : esc(id);
+const ageShort = ms => { const m = Math.max(0, Math.floor(ms / 60000)); const d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60;
+  return d > 0 ? `${d}วัน ${h}ชม.` : h > 0 ? `${h}ชม. ${mi}น.` : `${mi}น.`; };
 function rowHtml(o, now) {
   const ct = tsOf(o.created), age = now - ct;
   const dueTs = o.due ? tsOf(o.due.slice(0, 16)) : NaN;
-  const overdue = (o.group === "to_pack" || o.group === "packed_wait") && !isNaN(dueTs) && now > dueTs;
   const waitingGroup = o.group === "to_pack" || o.group === "packed_wait";
+  const overdue = waitingGroup && !isNaN(dueTs) && now > dueTs;
   const hrs = age / 3600e3;
   const cls = !waitingGroup ? "g" : (hrs >= 24 || overdue) ? "r" : hrs >= 6 ? "y" : "g";
-  const tag = o.ch === "shopee" ? `<span class="tag shopee">Shopee</span>` : `<span class="tag out">ออเดอร์นอก</span>`;
-  const br = o.branch ? `<span class="tag br">${esc(o.branch)}</span>` : "";
-  const mt = o.ch === "out" && o.method ? `<span class="tag mt">${esc(o.method)}</span>` : (o.ch === "shopee" && o.method ? `<span class="tag mt">${esc(o.method)}</span>` : "");
-  const trk = o.tracking ? `<span class="trk">${esc(o.tracking)}</span>` : `<span class="trk none">ยังไม่มีเลขพัสดุ</span>`;
-  const total = o.items.reduce((a, i) => a + (i.qty || 0), 0);
-  const its = o.items.map(i => `<span class="it"><span class="sku">${esc(i.sku || i.name.slice(0, 26))}</span>${i.sku && i.name ? `<span class="nm">${esc(i.name)}</span>` : ""}<span class="q">×${i.qty}</span></span>`).join("");
-  let st = "";
-  if (o.group === "to_pack") st = `<span class="badge red">ต้องแพ็ค</span>` + (o.ch === "shopee" ? `<span class="note">Shopee: ที่ต้องจัดส่ง · ยังไม่ออกเลขพัสดุ</span>` : `<span class="note">ยังไม่มีเลขพัสดุ/ไม่มีสถานะแพ็คในชีต</span>`);
-  else if (o.group === "packed_wait") st = `<span class="badge amber">แพ็คแล้ว · สถานะยังไม่เปลี่ยน</span>` + (o.ch === "shopee" ? `<span class="note">ยังเป็น «ที่ต้องจัดส่ง» · ขนส่งยังไม่รับ</span>` : `<span class="note">มีเลขพัสดุแล้ว · ไม่มีสถานะขนส่งในชีต</span>`);
-  else if (o.group === "shipped") st = `<span class="badge ok">การจัดส่ง</span>` + (o.shipped ? `<span class="note">ขนส่งรับ ${fmtShort(o.shipped)}</span>` : "");
-  if (overdue) st += `<span class="badge red">เลยกำหนดส่ง ${fmtShort(o.due)}</span>`;
-  else if (waitingGroup && o.due) st += `<span class="badge dim">ส่งภายใน ${fmtShort(o.due)}</span>`;
-  return `<div class="row${overdue || (waitingGroup && hrs >= 24) ? " late" : ""}">
-    <div class="r1">${tag}${br}<span class="oid">${esc(o.id)}</span>${mt}</div>
-    <div class="age ${cls}"><b>${ageParts(age)}</b><small>สั่ง ${fmtShort(o.created)}</small></div>
-    <div class="r1">${trk}</div><div></div>
-    <div class="items">${its}<span class="pick">หยิบ <b>${total}</b> ชิ้น</span></div>
-    <div class="st">${st}</div>
+  const trk = o.tracking ? `<span class="trk">${esc(o.tracking)}</span>` : `<span class="trk none">ไม่มีเลขพัสดุ</span>`;
+  const its = o.items.map(i => `<span class="it"><span class="sku">${esc(i.sku || (i.name || "").slice(0, 22))}</span><span class="q">×${i.qty}</span></span>`).join("");
+  const tip = `สั่ง ${fmtShort(o.created)}` + (o.due ? ` · ส่งภายใน ${fmtShort(o.due)}` : "") + (overdue ? " · เลยกำหนด" : "") + (o.shipped ? ` · ขนส่งรับ ${fmtShort(o.shipped)}` : "") + (o.method ? ` · ${o.method}` : "");
+  return `<div class="tk${overdue || (waitingGroup && hrs >= 24) ? " late" : ""}" title="${esc(tip)}">
+    <div class="t1">${chShort(o)}<span class="oid">${oidHtml(o.id)}</span><span class="age ${cls}"><b>${ageShort(age)}</b></span></div>
+    <div class="t2">${trk}<span class="its">${its}</span></div>
   </div>`;
+}
+/* bank-queue layout: tickets flow top→bottom, then into the next inner column; nothing auto-scrolls.
+   A ticket is 2 lines (4 units); if its chips do not fit on one line it becomes 3 lines (5 units). */
+function layoutLists() {
+  const wide = window.innerWidth > 900, bd = document.querySelector(".boards");
+  const lists = ["l1", "l2", "l3"].map($);
+  lists.forEach(el => { el.className = "list"; el.style.gridTemplateColumns = el.style.gridTemplateRows = ""; el.dataset.fit = "";
+    el.querySelectorAll(".tk").forEach(t => { t.classList.remove("big", "tall", "xt"); t.style.gridRow = ""; t.classList.toggle("nat", !wide); }); });
+  bd.style.gridTemplateColumns = "";
+  if (!wide || $("v-pack").hidden) return;
+  const MINU = 11, MAXU = 21, MINW = 250, wideScreen = window.innerWidth >= 1500;
+  const info = lists.map(el => ({ el, tks: [...el.querySelectorAll(".tk")], H: el.clientHeight, W: el.clientWidth }));
+  const mark = x => { let u = 0; x.tks.forEach(t => t.classList.remove("tall", "xt")); x.tks.forEach(t => { const t2 = t.querySelector(".t2"); if (t2.scrollWidth > t2.clientWidth + 1) t.classList.add("tall"); });
+    x.tks.forEach(t => { if (t.classList.contains("tall") && t.querySelector(".its").offsetHeight > 24) t.classList.add("xt"); });
+    x.tks.forEach(t => { const sp = t.classList.contains("xt") ? 7 : t.classList.contains("tall") ? 5 : 4; t.style.gridRow = `span ${sp}`; u += sp; }); return u; };
+  const apply = (x, cols, U, unit) => { x.el.classList.add("q"); x.el.style.gridTemplateColumns = `repeat(${cols}, minmax(0,1fr))`; x.el.style.gridTemplateRows = `repeat(${U}, ${unit}px)`; };
+  const fits = x => x.tks.every(t => t.offsetWidth > 100);      // no implicit extra column was created
+  info.forEach(x => { x.cols = Math.max(1, Math.ceil(x.tks.length * 4 / Math.floor(x.H / MINU))); });
+  const place = (x, cols) => {            // find smallest unit-row count that fits `cols` columns; returns true if it fits without scrolling
+    apply(x, cols, x.tks.length * 5 + 5, 1); x.el.classList.remove("big");
+    if (!x.tks.length) return true;
+    for (let pass = 0; pass < 2; pass++) {
+      const units = mark(x); let U = Math.max(4, Math.ceil(units / cols));
+      for (; U <= Math.floor(x.H / MINU); U++) { apply(x, cols, U, Math.floor(x.H / U)); if (fits(x)) break; }
+      if (U > Math.floor(x.H / MINU)) return false;
+      const unit = Math.floor(x.H / U);
+      if (pass === 0 && unit >= 16) { x.el.classList.add("big"); x.tks.forEach(t => t.classList.add("big")); continue; }   // lots of room → bigger ticket type, re-measure
+      if (pass === 1 && !fits(x)) { x.el.classList.remove("big"); x.tks.forEach(t => t.classList.remove("big")); }
+      const u2 = Math.min(unit, MAXU); apply(x, cols, U, u2); x.U = U; x.unit = u2; return true;
+    }
+    return true;
+  };
+  const weights = () => info.map(x => x.cols === 1 ? 1.25 : x.cols);
+  if (wideScreen) { bd.style.gridTemplateColumns = weights().map(v => v + "fr").join(" "); info.forEach(x => x.W = x.el.clientWidth); }
+  info.forEach(x => {
+    let ok = false;
+    for (let cols = x.cols; cols <= Math.max(x.cols, Math.floor(x.W / MINW)); cols++) { if (place(x, cols)) { x.cols = cols; ok = true; break; } }
+    if (!ok) {                           // cannot fit even at minimum size → manual scroll (never automatic)
+      const cols = Math.max(1, Math.min(x.cols, Math.floor(x.W / MINW))); apply(x, cols, Math.ceil(x.tks.length * 4 / cols) + 4, 13); x.el.classList.add("manual"); mark(x); x.el.dataset.fit = "scroll";
+    } else x.el.dataset.fit = "ok";
+    x.el.dataset.cols = x.cols;
+  });
+  if (wideScreen) { const w = weights(); if (w.join() !== info.map(() => 0).join()) { bd.style.gridTemplateColumns = w.map(v => v + "fr").join(" "); } }
 }
 function render() {
   const now = nowMs();
@@ -402,11 +522,12 @@ function render() {
   $("c1").textContent = L1.length; $("c2").textContent = L2.length; $("c3").textContent = L3.length;
   $("l1").innerHTML = L1.map(o => rowHtml(o, now)).join("") || `<div class="empty">🎉 ไม่มีออเดอร์ค้างแพ็ค</div>`;
   $("l2").innerHTML = L2.map(o => rowHtml(o, now)).join("") || `<div class="empty">ไม่มีรายการ</div>`;
-  $("l3").innerHTML = L3.slice(0, 12).map(o => rowHtml(o, now)).join("") || `<div class="empty">ไม่มีรายการ</div>`;
+  $("l3").innerHTML = L3.map(o => rowHtml(o, now)).join("") || `<div class="empty">ไม่มีรายการ</div>`;
   const gen = D.generated_at ? D.generated_at.replace("T", " ").slice(0, 16) : "—";
   const done = (D.counts && D.counts.shopee && D.counts.shopee.done) || 0;
   $("meta").innerHTML = `ข้อมูลล่าสุด <b>${esc(gen)}</b> (เวลาไทย) · Shopee export <b>${esc((D.shopee_export_parsed_at || "").replace("T", " ").replace("+07:00",""))}</b><br>ออเดอร์นอก: ${D.outside_window_days || 3} วันล่าสุด · Shopee สำเร็จ/ผู้ซื้อรับแล้ว ${done} (ไม่แสดง)`;
   $("foot").textContent = `${esc(D.shopee_source || "")}`;
+  layoutLists();
 }
 document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
   if (c.dataset.ch !== undefined) { fCh = c.dataset.ch; document.querySelectorAll(".chip[data-ch]").forEach(x => x.classList.toggle("on", x === c)); }
@@ -421,7 +542,7 @@ let asTimers = [];
 function autoscrollInit() {
   asTimers.forEach(clearInterval); asTimers = [];
   if (params.get("noscroll") === "1") return;
-  ["l1", "l2", "l3", "vs-morning", "vs-score"].forEach(id => { const el = $(id); if (!el || !el.offsetParent) return;
+  ["vs-morning", "vs-score"].forEach(id => { const el = $(id); if (!el || !el.offsetParent) return;
     if (el.scrollHeight <= el.clientHeight + 4) { el.classList.remove("scroll"); return; }
     el.classList.add("scroll"); let dir = 1, hold = 0, paused = false;
     el.addEventListener("touchstart", () => paused = true, { passive: true }); el.addEventListener("mouseenter", () => paused = true); el.addEventListener("mouseleave", () => paused = false);
@@ -429,6 +550,7 @@ function autoscrollInit() {
       el.scrollTop += dir; if (el.scrollTop + el.clientHeight >= el.scrollHeight - 1) { dir = -1; hold = 60; } else if (el.scrollTop <= 0) { dir = 1; hold = 60; } }, 40)); });
 }
 tickClock(); render(); autoscrollInit();
+window.addEventListener("resize", layoutLists); if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutLists);
 setInterval(tickClock, 1000);
 setInterval(render, 30000);          // refresh ages
 
@@ -520,7 +642,7 @@ function setView(v) {
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.v === v));
   ["pack", "morning", "score"].forEach(k => $("v-" + k).hidden = k !== v);
   if (v === "morning") renderMorning(); if (v === "score") renderScore(); if (v === "pack") { render(); }
-  autoscrollInit(); const bar = $("tabmeta");
+  layoutLists(); autoscrollInit(); const bar = $("tabmeta");
   bar.textContent = T ? `LINE ${T.coverage.chat_from.slice(5, 10).replace("-", "/")}–${T.coverage.chat_to.slice(5, 10).replace("-", "/")} (ขาด 3–9 พ.ย.)` : "";
 }
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { setView(t.dataset.v); }));
